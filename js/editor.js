@@ -29,7 +29,7 @@ function vincularBotonesEliminarEnTabla(listaFiguras) {
                 alertTablaFiguras.textContent = "Se disminuyo la cantidad de la figura seleccionada en 1";
             } else {
                 listaFiguras.splice(indice, 1);
-                alertTablaFiguras.textContent = "Se elimino la figura seleccionada de la lista";
+                alertTablaFiguras.textContent = "Se elimino la figura seleccionada de la lista de figuras";
             }
             actualizarTablaYTotal(listaFiguras);
         };
@@ -51,15 +51,13 @@ function actualizarTablaYTotal(listaFiguras, esListaOriginal = true) {
         areaTotal += areaFigura * figura.cantidad;
         let { id, nombre, area, unidad, color, cantidad } = figura; //destructuring
         let fila = document.createElement("tr");
-        fila.innerHTML = `  <td>
-                                <button class="boton-eliminar-tabla" id="figura-${indiceOriginal}">Eliminar</button>
-                            </td>
+        fila.innerHTML = `  <td><button class="boton-eliminar-tabla" id="figura-${indiceOriginal}">Eliminar</button></td>
                             <td>${indiceOriginal}</td>
                             <td>${id}</td>
                             <td>${nombre}</td>
                             <td>${color}</td>
                             <td>${cantidad}</td>
-                            <td>${area}</td>
+                            <td>${area.toFixed(2)}</td>
                             <td>${unidad}</td>`;
         cuerpoTablaFiguras.appendChild(fila);
     });
@@ -98,13 +96,13 @@ btnBuscarID.onclick = () => {
     limpiarAlerts();
     let idBuscado = parseInt(inputBuscarID.value);
     if (!esNumeroMayorACero(idBuscado)) {
-        alertVisualizacionYFiltros.textContent = "El ID debe ser un número entero positivo";
+        alertVisualizacionYFiltros.textContent = "El ID debe ser un numero entero positivo";
         inputBuscarID.value = "";
     } else {
         const figuraEncontrada = listaFiguras.find((figura) => figura.id == idBuscado);
         if (figuraEncontrada) {
             cuerpoTablaFiguras.innerHTML = "";
-            actualizarTablaYTotal([figuraEncontrada], false); //evito que se guarde la lista al mostrar
+            actualizarTablaYTotal([figuraEncontrada], false); //evito que se guarde/actualice la lista al mostrar la figura encontrada
             alertVisualizacionYFiltros.textContent =
                 "Se muestra la figura con el ID buscado, si no se encuentra se muestra la lista completa";
         } else {
@@ -122,14 +120,14 @@ btnBuscarArea.onclick = () => {
     limpiarAlerts();
     let areaBuscada = parseFloat(inputBuscarArea.value);
     if (!esNumeroMayorACero(areaBuscada)) {
-        alertVisualizacionYFiltros.textContent = "El area debe ser un número mayor a 0";
+        alertVisualizacionYFiltros.textContent = "El area debe ser un numero mayor a 0";
         inputBuscarArea.value = "";
     } else {
         const figurasEncontradas = listaFiguras.filter((figura) => figura.area == areaBuscada);
         if (figurasEncontradas.length > 0) {
             cuerpoTablaFiguras.innerHTML = "";
-            actualizarTablaYTotal(figurasEncontradas, false); //evito que se guarde la lista al mostrar
-            alertVisualizacionYFiltros.textContent = "Se muestran las figuras con el area buscada";
+            actualizarTablaYTotal(figurasEncontradas, false); //evito que se guarde/actualice la lista al mostrar las areas
+            alertVisualizacionYFiltros.textContent = "Se muestran la lista de figuras con el area buscada";
         } else {
             actualizarTablaYTotal(listaFiguras);
             alertVisualizacionYFiltros.textContent = "No se encontraron figuras con esa area";
@@ -272,7 +270,4 @@ btnBorrarLista.onclick = () => {
     }
 };
 
-
-
 actualizarTablaYTotal(listaFiguras); //al cargar la pagina muestro la lista de figuras
-

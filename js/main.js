@@ -34,7 +34,8 @@ function obtenerColor(nombreFigura) {
 } //retorna un color segun el nombre de una figura, codigo colores: rojo verde y azul se usa para areas calculadas por el simulador y sin modificar, elcolor blanco para otro caso
 
 let listaFiguras = JSON.parse(localStorage.getItem("lista-figuras")) || []; //si hay algo en el storage lo asigna a la lista
+
+//IMPORTANTE!!: es posible que este mal usar esta operacion (para no perder el indice de id):
 listaFiguras.length > 0 && (Figura2D.id = listaFiguras[listaFiguras.length - 1].id); //conservo el ultimo id de la lista, los ID son unicos solo para los guardados
-//NO SE SI ESTA BIEN RESOLVERLO ASI (pero funciona)
 
 const guardarLista = () => localStorage.setItem("lista-figuras", JSON.stringify(listaFiguras));
