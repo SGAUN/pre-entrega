@@ -26,7 +26,7 @@ function vincularBotonesEliminarEnTabla(listaFiguras) {
 
             if (figuraSeleccionada.cantidad > 1) {
                 figuraSeleccionada.cantidad -= 1;
-                alertTablaFiguras.textContent = "Se disminuyo la cantidad de la figura seleccionada en 1";
+                alertTablaFiguras.textContent = "Se elimino una unidad de la figura seleccionada";
             } else {
                 listaFiguras.splice(indice, 1);
                 alertTablaFiguras.textContent = "Se elimino la figura seleccionada de la lista de figuras";
@@ -183,24 +183,27 @@ btnBorrarIndice.onclick = () => {
 //BOTON REEMPLAZAR FIGURA POR INDICE
 let inputReemplazarIndice = document.getElementById("input-indice-reemplazar");
 let inputReemplazarArea = document.getElementById("input-nuevo-valor-area");
+let inputReemplazarCantidad = document.getElementById("input-nuevo-valor-cantidad");
 let btnReemplazarFigura = document.getElementById("btn-reemplazar");
 btnReemplazarFigura.onclick = () => {
     limpiarAlerts();
     let indiceReemplazar = parseInt(inputReemplazarIndice.value);
     let nuevaArea = parseFloat(inputReemplazarArea.value);
+    let nuevaCantidad = Number(inputReemplazarCantidad.value);
     if (indiceReemplazar >= listaFiguras.length || isNaN(indiceReemplazar) || indiceReemplazar < 0) {
         alertEdicionYEliminacion.textContent =
             "El indice debe ser un numero entero positivo menor al tamaño de la lista";
         inputReemplazarIndice.value = "";
-    } else if (!esNumeroMayorACero(nuevaArea)) {
-        alertEdicionYEliminacion.textContent = "El area debe ser un numero mayor a 0";
-        inputReemplazarArea.value = "";
+    } else if (!esNumeroMayorACero(nuevaArea) || !esNumeroMayorACero(nuevaCantidad)) {
+        alertEdicionYEliminacion.textContent = "El area o la cantidad deben ser un numero mayor a 0";
     } else {
         listaFiguras[indiceReemplazar].area = nuevaArea;
+        listaFiguras[indiceReemplazar].cantidad = nuevaCantidad;
         actualizarTablaYTotal(listaFiguras);
         inputReemplazarIndice.value = "";
         inputReemplazarArea.value = "";
-        alertEdicionYEliminacion.textContent = "Se reemplazo el area de la figura del indice ingresado";
+        inputReemplazarCantidad.value = "";
+        alertEdicionYEliminacion.textContent = "Se reemplazo el area y la cantidad de la figura del indice ingresado";
     }
 };
 
