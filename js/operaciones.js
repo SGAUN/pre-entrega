@@ -64,14 +64,9 @@ function limpiarAlerts() {
     alertAgregarFigurasArmadas.textContent = "";
 } //funcion para limpiar los mensaje de alert
 
-function sonIguales2Figuras(figura1, figura2) {
-    return (
-        figura1.nombre == figura2.nombre &&
-        figura1.area == figura2.area &&
-        figura1.unidad == figura2.unidad &&
-        figura1.color == figura2.color
-    );
-} //compara si 2 figuras son iguales
+const sonIguales2Figuras = (figura1, figura2) =>
+    `${figura1.nombre}|${figura1.area}|${figura1.unidad}|${figura1.color}` ==
+    `${figura2.nombre}|${figura2.area}|${figura2.unidad}|${figura2.color}`; //compara si 2 figuras son iguales
 
 function agregarFigura(listaFiguras, ...nuevasFiguras) {
     nuevasFiguras.forEach((nuevaFigura) => {
