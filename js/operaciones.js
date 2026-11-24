@@ -1,6 +1,7 @@
 const imageneFiguraCirculo = "../assets/img/circulo-rojo.png";
 const imageneFiguraCuadrado = "../assets/img/cuadrado-verde.png";
 const imageneFiguraRectangulo = "../assets/img/rectangulo-azul.png";
+const tiempoMaximoDeEspera = 4000; //tiempo maximo de espera para agregar figuras a la lista
 
 let listaFigurasArmadas = [
     {
@@ -54,12 +55,50 @@ let listaFigurasArmadas = [
     },
 ];
 
+let listaFigurasConjunto1 = [
+    {
+        id: 201,
+        nombre: "circulo",
+        area: pi * 10 ** 2, //radio 10
+        unidad: unidadPorDefecto,
+        color: "azul",
+        cantidad: 2,
+    },
+    {
+        id: 202,
+        nombre: "rectangulo",
+        area: 10 * 20, //base 10, altura 20
+        unidad: unidadPorDefecto,
+        color: "verde",
+        cantidad: 1,
+    },
+];
+
+let listaFigurasConjunto2 = [
+    {
+        id: 203,
+        nombre: "cuadrado",
+        area: 2 ** 2, //lado 2
+        unidad: unidadPorDefecto,
+        color: "rojo",
+        cantidad: 4,
+    },
+    {
+        id: 204,
+        nombre: "circulo",
+        area: pi * 4 ** 2, //radio 4
+        unidad: unidadPorDefecto,
+        color: "azul",
+        cantidad: 2,
+    },
+];
+
 //MENSAJES DE ALERT PARA CADA SECCION
-let alertAñadirConjuntoDeFiguras = document.getElementById("alert-agregar-figuras-grupales");
+let alertAñadirConjuntoDeFiguras1 = document.getElementById("alert-agregar-conjunto-figuras-1");
+let alertAñadirConjuntoDeFiguras2 = document.getElementById("alert-agregar-conjunto-figuras-2");
 let alertAñadirFigurasIndividuales = document.getElementById("alert-añadir-figuras-individuales");
 let alertAgregarFigurasArmadas = document.getElementById("alert-agregar-figuras-armadas");
 function limpiarAlerts() {
-    alertAñadirConjuntoDeFiguras.textContent = "";
     alertAñadirFigurasIndividuales.textContent = "";
     alertAgregarFigurasArmadas.textContent = "";
 } //funcion para limpiar los mensaje de alert
@@ -75,33 +114,55 @@ function agregarFigura(listaFiguras, ...nuevasFiguras) {
     });
 } //agrega una o varias figuras a la lista, y si existe aumenta la cantidad
 
-//BOTON DE AGREGAR FIGURA 1
+//BOTON DE AGREGAR FIGURA 1 y 2
+function agregarConjuntosDeFiguras(listaFiguras, listaFigurasAñadir) {
+    const FigurasParaAgregar = listaFigurasAñadir.map(
+        (figura) => new Figura2D(figura.nombre, figura.area, figura.unidad, figura.color, figura.cantidad),
+    ); //por cada elemento de la listaFigurasAñadir lo convierte en un objeto Figura2D y lo guardo en un array
+    agregarFigura(listaFiguras, ...FigurasParaAgregar); //ese array lo paso elemento por elemento y lo agrega
+} //carga a la listaFiguras los datos de la listaFigurasAñadir
+function añadirFigurasEnBaseDeDatos(listaFiguras, listaFigurasAñadir, alertMensaje, tiempoEspera = 1000) {
+    return new Promise((resolve, reject) => {
+        alertMensaje.textContent = "[?] Agregando figuras..."; //mensaje inicial
+        if (tiempoEspera > tiempoMaximoDeEspera) {
+            setTimeout(() => {
+                reject("[X] Error base de datos caida"); //si tarda 5seg termina con error
+            }, tiempoMaximoDeEspera); //tiempo maximo de 2seg
+        } else {
+            setTimeout(() => {
+                agregarConjuntosDeFiguras(listaFiguras, listaFigurasAñadir);
+                guardarLista();
+                alertMensaje.textContent = "[O] Se agregaron las figuras!!!";
+            }, tiempoEspera); //tras "tiempoEspera" se agregan muestra mensaje y agrega las figuras
+
+            setTimeout(() => {
+                resolve("[O] Figuras disponibles"); //resuelve la promesa despues de 3 seg
+            }, tiempoEspera + 2000); //da 2seg para leer mensaje y luego vuelve al estado inicial
+        }
+    }); //simulo que tarda un tiempo en agregar la figura a la lista
+}
 let btnAgregarFigura1 = document.getElementById("btn-agregar-figura-1");
-function cargarFigura1(listaFiguras) {
-    const figura1 = new Figura2D("circulo", pi * 10 ** 2, unidadPorDefecto, obtenerColor("circulo"), 2);
-    const figura2 = new Figura2D("rectangulo", 10 ** 2, unidadPorDefecto, obtenerColor("rectangulo"), 1);
-    agregarFigura(listaFiguras, figura1, figura2);
-} //carga 2 circulos y 1 rectangulo de ejemplo a la lista de figuras
 btnAgregarFigura1.onclick = () => {
     limpiarAlerts();
-    cargarFigura1(listaFiguras);
-    alertAñadirConjuntoDeFiguras.textContent = "Se agregaron 2 circulos y 1 rectangulo a la lista de figuras";
-    guardarLista();
-}; //al hacer click carga figuras de ejemplo 1
-
-//BOTON DE AGREGAR FIGURA 2
+    añadirFigurasEnBaseDeDatos(listaFiguras, listaFigurasConjunto1, alertAñadirConjuntoDeFiguras1)
+        .then((data) => {
+            alertAñadirConjuntoDeFiguras1.textContent = data;
+        })
+        .catch((error) => {
+            alertAñadirConjuntoDeFiguras1.textContent = error;
+        });
+}; //al hacer click carga figuras
 let btnAgregarFigura2 = document.getElementById("btn-agregar-figura-2");
-function cargarFigura2(listaFiguras) {
-    const figura1 = new Figura2D("cuadrado", 2 ** 2, unidadPorDefecto, obtenerColor("cuadrado"), 4);
-    const figura2 = new Figura2D("circulo", pi * 4 ** 2, unidadPorDefecto, obtenerColor("circulo"), 2);
-    agregarFigura(listaFiguras, figura1, figura2);
-} //carga 3 cuadrados de lado 2cm y 2 circulos de radio 4 a la lista de figuras
 btnAgregarFigura2.onclick = () => {
     limpiarAlerts();
-    cargarFigura2(listaFiguras);
-    alertAñadirConjuntoDeFiguras.textContent = "Se agregaron 4 cuadrados y 2 circulos a la lista de figuras";
-    guardarLista();
-}; //al hacer click carga figuras de ejemplo 2
+    añadirFigurasEnBaseDeDatos(listaFiguras, listaFigurasConjunto2, alertAñadirConjuntoDeFiguras2, 5000) //tarda 5seg en agregar
+        .then((data) => {
+            alertAñadirConjuntoDeFiguras2.textContent = data;
+        })
+        .catch((error) => {
+            alertAñadirConjuntoDeFiguras2.textContent = error;
+        });
+}; //al hacer click carga figuras
 
 //BOTON DE AGREGAR CIRCULO
 let inputRadioCirculo = document.getElementById("input-radio-circulo");
@@ -195,12 +256,12 @@ function agregarFiguraArmada(figurasArmadas) {
     botonAgregarFiguraArmada.forEach((boton) => {
         boton.onclick = (e) => {
             limpiarAlerts();
-            const botonId = e.currentTarget.id;
-            const figuraId = parseInt(botonId.split("-")[3]);
-            const figuraSeleccionada = figurasArmadas.find((figura) => figura.id == figuraId);
-            alertAgregarFigurasArmadas.textContent = `Se agrego una figuraa la lista de figuras`;
-            agregarFigura(listaFiguras, figuraSeleccionada);
+            const figuraID = parseInt(e.currentTarget.id.split("-")[3]);
+            const figura = figurasArmadas.find((figura) => figura.id == figuraID);
+            const nuevaFigura = new Figura2D(figura.nombre, figura.area, figura.unidad, figura.color, figura.cantidad);
+            agregarFigura(listaFiguras, nuevaFigura);
             guardarLista();
+            alertAgregarFigurasArmadas.textContent = `Se agrego una figuraa la lista de figuras`;
         };
     });
 }
@@ -212,8 +273,8 @@ function renderFigurasArmadas(listaFigurasArmadas) {
                                 <img src="${obtenerImagenFigura(figura.nombre)}" class="estilo-modos-img"/>
                                 <div class="card-body">
                                     <h3>Figura: ${figura.nombre} de area ${figura.area} ${figura.unidad}</h3>
-                                     <button class="btn boton-personal btn-agregar-figura-armada" id="btn-agregar-figura-${figura.id}">Agregar Figura</button>
-                                 </div>
+                                    <button class="btn boton-personal btn-agregar-figura-armada" id="btn-agregar-figura-${figura.id}">Agregar Figura</button>
+                                </div>
                             </article>`;
         contenedorFigurasArmadas.appendChild(card);
     });

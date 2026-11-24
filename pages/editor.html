@@ -63,39 +63,6 @@
 
         <!-- main: Contenido principal -->
         <main>
-            <!-- Seccion: visualizacion y filtros -->
-            <h2>Visualizacion y Filtros</h2>
-            <section class="container-xxl bg-oscuro">
-                <div class="row">
-                    <div class="col-xl-4 celda-grilla">
-                        <button class="btn boton-personal w-100" id="btn-ordenar-asc">Ver Ascendente (Area)</button>
-                    </div>
-                    <div class="col-xl-4 celda-grilla">
-                        <button class="btn boton-personal w-100" id="btn-ordenar-desc">Ver Descendente (Area)</button>
-                    </div>
-                    <div class="col-xl-4 celda-grilla">
-                        <button class="btn boton-personal w-100 activo" id="btn-ver-lista">Ver Lista</button>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-xl-6 celda-grilla">
-                        <h3>Buscar por ID</h3>
-                        <div class="input-group">
-                            <input min="0" type="number" class="form-control" id="input-buscar-id" />
-                            <button class="btn boton-personal" id="btn-buscar-id">Buscar ID</button>
-                        </div>
-                    </div>
-                    <div class="col-xl-6 celda-grilla">
-                        <h3>Buscar por Area</h3>
-                        <div class="input-group">
-                            <input min="0" type="number" class="form-control" id="input-buscar-area" />
-                            <button class="btn boton-personal" id="btn-buscar-area">Buscar Area</button>
-                        </div>
-                    </div>
-                </div>
-                <p id="alert-visualizacion-y-filtros"></p>
-            </section>
-
             <!-- Seccion: edicion y eliminacion -->
             <h2>Edicion y Eliminacion</h2>
             <section class="container-xxl bg-oscuro">
@@ -140,6 +107,38 @@
                     </div>
                 </div>
                 <p id="alert-edicion-y-eliminacion"></p>
+            </section>
+            <!-- Seccion: visualizacion y filtros -->
+            <h2>Visualizacion y Filtros</h2>
+            <section class="container-xxl bg-oscuro">
+                <div class="row">
+                    <div class="col-xl-4 celda-grilla">
+                        <button class="btn boton-personal w-100" id="btn-ordenar-asc">Ver Ascendente (Area)</button>
+                    </div>
+                    <div class="col-xl-4 celda-grilla">
+                        <button class="btn boton-personal w-100" id="btn-ordenar-desc">Ver Descendente (Area)</button>
+                    </div>
+                    <div class="col-xl-4 celda-grilla">
+                        <button class="btn boton-personal w-100 activo" id="btn-ver-lista">Ver Lista</button>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xl-6 celda-grilla">
+                        <h3>Buscar por ID</h3>
+                        <div class="input-group">
+                            <input min="0" type="number" class="form-control" id="input-buscar-id" />
+                            <button class="btn boton-personal" id="btn-buscar-id">Buscar ID</button>
+                        </div>
+                    </div>
+                    <div class="col-xl-6 celda-grilla">
+                        <h3>Buscar por Area</h3>
+                        <div class="input-group">
+                            <input min="0" type="number" class="form-control" id="input-buscar-area" />
+                            <button class="btn boton-personal" id="btn-buscar-area">Buscar Area</button>
+                        </div>
+                    </div>
+                </div>
+                <p id="alert-visualizacion-y-filtros"></p>
             </section>
 
             <!-- seccion: tabla de las figuras -->

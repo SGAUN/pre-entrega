@@ -317,3 +317,8 @@ nav ul li a {
         padding: 0;
     }
 }
+
+.msg-conjunto {
+    flex: 1 1 auto;
+    text-align: left;
+}

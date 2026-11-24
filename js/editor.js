@@ -37,21 +37,24 @@ function vincularBotonesEliminarEnTabla(listaFiguras) {
 }
 const buscarBotonActivo = (listaBotones) => listaBotones.find((boton) => boton.classList.contains("activo")) || null; //busca el boton activo de una lista de botones y lo devuelve
 function actualizarTablaYTotal(listaFiguras, esListaOriginal = true) {
+    alertTablaFiguras.textContent = "Cargando la tabla de figuras...";
     cuerpoTablaFiguras.innerHTML = "";
-    let areaTotal = 0;
-    let copiaListaFiguras = listaFiguras; //no quiero modificar la lista original
+    setTimeout(() => {
+        cuerpoTablaFiguras.innerHTML = "";
+        let areaTotal = 0;
+        let copiaListaFiguras = listaFiguras; //no quiero modificar la lista original
 
-    let botonActivo = buscarBotonActivo([btnVerLista, btnOrdenarAsc, btnOrdenarDesc]);
-    botonActivo == btnOrdenarAsc && (copiaListaFiguras = listaFiguras.toSorted((a, b) => a.area - b.area)); //muestra la lista segun
-    botonActivo == btnOrdenarDesc && (copiaListaFiguras = listaFiguras.toSorted((a, b) => b.area - a.area)); //el boton seleccionado de orden
+        let botonActivo = buscarBotonActivo([btnVerLista, btnOrdenarAsc, btnOrdenarDesc]);
+        botonActivo == btnOrdenarAsc && (copiaListaFiguras = listaFiguras.toSorted((a, b) => a.area - b.area)); //muestra la lista segun
+        botonActivo == btnOrdenarDesc && (copiaListaFiguras = listaFiguras.toSorted((a, b) => b.area - a.area)); //el boton seleccionado de orden
 
-    copiaListaFiguras.forEach((figura) => {
-        let indiceOriginal = listaFiguras.indexOf(figura); //busca el indice real de la lista original
-        let areaFigura = figura.unidad == unidadM ? figura.area * 10000 : figura.area;
-        areaTotal += areaFigura * figura.cantidad;
-        let { id, nombre, area, unidad, color, cantidad } = figura; //destructuring
-        let fila = document.createElement("tr");
-        fila.innerHTML = `  <td><button class="boton-eliminar-tabla" id="figura-${indiceOriginal}">Eliminar</button></td>
+        copiaListaFiguras.forEach((figura) => {
+            let indiceOriginal = listaFiguras.indexOf(figura); //busca el indice real de la lista original
+            let areaFigura = figura.unidad == unidadM ? figura.area * 10000 : figura.area;
+            areaTotal += areaFigura * figura.cantidad;
+            let { id, nombre, area, unidad, color, cantidad } = figura; //destructuring
+            let fila = document.createElement("tr");
+            fila.innerHTML = `  <td><button class="boton-eliminar-tabla" id="figura-${indiceOriginal}">Eliminar</button></td>
                             <td>${indiceOriginal}</td>
                             <td>${id}</td>
                             <td>${nombre}</td>
@@ -59,11 +62,13 @@ function actualizarTablaYTotal(listaFiguras, esListaOriginal = true) {
                             <td>${cantidad}</td>
                             <td>${area.toFixed(2)}</td>
                             <td>${unidad}</td>`;
-        cuerpoTablaFiguras.appendChild(fila);
-    });
-    spanAreaTotal.textContent = areaTotal.toFixed(2);
-    esListaOriginal && guardarLista(); //solo lo guardo si "listaFiguras" es la lista original
-    vincularBotonesEliminarEnTabla(listaFiguras); //le doy funcion a los botones de eliminar de la tabla
+            cuerpoTablaFiguras.appendChild(fila);
+        });
+        spanAreaTotal.textContent = areaTotal.toFixed(2);
+        esListaOriginal && guardarLista(); //solo lo guardo si "listaFiguras" es la lista original
+        vincularBotonesEliminarEnTabla(listaFiguras); //le doy funcion a los botones de eliminar de la tabla
+        alertTablaFiguras.textContent = "";
+    }, 1000);//la tabla se muestra 1seg despues
 } //actualiza la tabla y el area total segun la lista de figuras
 function activarBoton(botonSeleccionado) {
     const listaBotones = [btnVerLista, btnOrdenarAsc, btnOrdenarDesc];
