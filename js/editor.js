@@ -35,7 +35,7 @@ function limpiarAlerts() {
 let cuerpoTablaFiguras = document.getElementById("cuerpo-tabla-figuras");
 let spanAreaTotal = document.getElementById("span-area-total");
 let btnVerLista = document.getElementById("btn-ver-lista");
-let btnOrdenarAsc = document.getElementById("btn-ordenar-asc");R
+let btnOrdenarAsc = document.getElementById("btn-ordenar-asc");
 let btnOrdenarDesc = document.getElementById("btn-ordenar-desc");
 function vincularBotonesEliminarEnTabla(listaFiguras) {
     let botonEliminar = document.querySelectorAll(".boton-eliminar-tabla");
