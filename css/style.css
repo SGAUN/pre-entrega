@@ -322,3 +322,17 @@ nav ul li a {
     flex: 1 1 auto;
     text-align: left;
 }
+/*ESTILO SweetAlert2*/
+.swal-contenedor {
+    background: #1a2638;
+    color: #f9ca24;
+    border: 2px solid #f9ca24;
+}
+
+.swal-texto-contenedor {
+    font-size: 1.25rem;
+}
+
+.swal-barra-progreso {
+    background: #66fcf1;
+}

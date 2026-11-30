@@ -1,3 +1,25 @@
+function mostrarRecordatorioEditor() {
+    setInterval(() => {
+        Toastify({
+            text: "Tip: Para añadir mas figuras, entra a la pestaña [Operaciones]",
+            duration: 8000,
+            gravity: "bottom",
+            position: "left",
+            close: true,
+            stopOnFocus: true,
+            style: {
+                background: "#1a2638",
+                color: "#f9ca24",
+                textDecoration: "underline",
+                border: "2px solid transparent",
+                borderImage: "linear-gradient(90deg, #7cff44, #66fcf1) 1",
+            },
+        }).showToast();
+    }, intervaloRecordatorio);
+}
+
+mostrarRecordatorioEditor();
+
 //MENSAJES DE ALERT PARA CADA SECCION
 let alertVisualizacionYFiltros = document.getElementById("alert-visualizacion-y-filtros");
 let alertEdicionYEliminacion = document.getElementById("alert-edicion-y-eliminacion");
@@ -13,7 +35,7 @@ function limpiarAlerts() {
 let cuerpoTablaFiguras = document.getElementById("cuerpo-tabla-figuras");
 let spanAreaTotal = document.getElementById("span-area-total");
 let btnVerLista = document.getElementById("btn-ver-lista");
-let btnOrdenarAsc = document.getElementById("btn-ordenar-asc");
+let btnOrdenarAsc = document.getElementById("btn-ordenar-asc");R
 let btnOrdenarDesc = document.getElementById("btn-ordenar-desc");
 function vincularBotonesEliminarEnTabla(listaFiguras) {
     let botonEliminar = document.querySelectorAll(".boton-eliminar-tabla");
@@ -26,35 +48,33 @@ function vincularBotonesEliminarEnTabla(listaFiguras) {
 
             if (figuraSeleccionada.cantidad > 1) {
                 figuraSeleccionada.cantidad -= 1;
-                alertTablaFiguras.textContent = "Se elimino una unidad de la figura seleccionada";
+                alertMensajeCorto("Se elimino una unidad de la figura seleccionada", "right", "top");
             } else {
                 listaFiguras.splice(indice, 1);
-                alertTablaFiguras.textContent = "Se elimino la figura seleccionada de la lista de figuras";
+                alertMensajeCorto("Se elimino la figura seleccionada de la lista de figuras", "right", "top");
             }
-            actualizarTablaYTotal(listaFiguras);
+            actualizarTablaYTotal(listaFiguras, false); //actualizo la tabla y el area total sin animacion
         };
     });
 }
 const buscarBotonActivo = (listaBotones) => listaBotones.find((boton) => boton.classList.contains("activo")) || null; //busca el boton activo de una lista de botones y lo devuelve
-function actualizarTablaYTotal(listaFiguras, esListaOriginal = true) {
-    alertTablaFiguras.textContent = "Cargando la tabla de figuras...";
+
+function dibujarTablaFiguras(listaFiguras, esListaOriginal = true) {
     cuerpoTablaFiguras.innerHTML = "";
-    setTimeout(() => {
-        cuerpoTablaFiguras.innerHTML = "";
-        let areaTotal = 0;
-        let copiaListaFiguras = listaFiguras; //no quiero modificar la lista original
+    let areaTotal = 0;
+    let copiaListaFiguras = [...listaFiguras]; //no quiero modificar la lista original
 
-        let botonActivo = buscarBotonActivo([btnVerLista, btnOrdenarAsc, btnOrdenarDesc]);
-        botonActivo == btnOrdenarAsc && (copiaListaFiguras = listaFiguras.toSorted((a, b) => a.area - b.area)); //muestra la lista segun
-        botonActivo == btnOrdenarDesc && (copiaListaFiguras = listaFiguras.toSorted((a, b) => b.area - a.area)); //el boton seleccionado de orden
+    let botonActivo = buscarBotonActivo([btnVerLista, btnOrdenarAsc, btnOrdenarDesc]);
+    botonActivo == btnOrdenarAsc && (copiaListaFiguras = listaFiguras.toSorted((a, b) => a.area - b.area)); //muestra la lista segun
+    botonActivo == btnOrdenarDesc && (copiaListaFiguras = listaFiguras.toSorted((a, b) => b.area - a.area)); //el boton seleccionado de orden
 
-        copiaListaFiguras.forEach((figura) => {
-            let indiceOriginal = listaFiguras.indexOf(figura); //busca el indice real de la lista original
-            let areaFigura = figura.unidad == unidadM ? figura.area * 10000 : figura.area;
-            areaTotal += areaFigura * figura.cantidad;
-            let { id, nombre, area, unidad, color, cantidad } = figura; //destructuring
-            let fila = document.createElement("tr");
-            fila.innerHTML = `  <td><button class="boton-eliminar-tabla" id="figura-${indiceOriginal}">Eliminar</button></td>
+    copiaListaFiguras.forEach((figura) => {
+        let indiceOriginal = listaFiguras.indexOf(figura); //busca el indice real de la lista original
+        let areaFigura = figura.unidad == unidadM ? figura.area * 10000 : figura.area;
+        areaTotal += areaFigura * figura.cantidad;
+        let { id, nombre, area, unidad, color, cantidad } = figura; //destructuring
+        let fila = document.createElement("tr");
+        fila.innerHTML = `  <td><button class="boton-eliminar-tabla" id="figura-${indiceOriginal}">Eliminar</button></td>
                             <td>${indiceOriginal}</td>
                             <td>${id}</td>
                             <td>${nombre}</td>
@@ -62,13 +82,26 @@ function actualizarTablaYTotal(listaFiguras, esListaOriginal = true) {
                             <td>${cantidad}</td>
                             <td>${area.toFixed(2)}</td>
                             <td>${unidad}</td>`;
-            cuerpoTablaFiguras.appendChild(fila);
-        });
-        spanAreaTotal.textContent = areaTotal.toFixed(2);
-        esListaOriginal && guardarLista(); //solo lo guardo si "listaFiguras" es la lista original
-        vincularBotonesEliminarEnTabla(listaFiguras); //le doy funcion a los botones de eliminar de la tabla
-        alertTablaFiguras.textContent = "";
-    }, 1000);//la tabla se muestra 1seg despues
+        cuerpoTablaFiguras.appendChild(fila);
+    });
+    spanAreaTotal.textContent =
+        areaTotal > 1000
+            ? `${(areaTotal / 10000).toFixed(2)} ${unidadM}`
+            : `${areaTotal.toFixed(2)} ${unidadPorDefecto}`;
+    esListaOriginal && guardarLista(); //solo lo guardo si "listaFiguras" es la lista original
+    vincularBotonesEliminarEnTabla(listaFiguras); //le doy funcion a los botones de eliminar de la tabla
+    alertTablaFiguras.textContent = "";
+}
+function actualizarTablaYTotal(listaFiguras, animarCarga = true, esListaOriginal = true) {
+    if (!animarCarga) {
+        dibujarTablaFiguras(listaFiguras, esListaOriginal);
+    } else {
+        alertTablaFiguras.textContent = "Cargando la tabla de figuras...";
+        cuerpoTablaFiguras.innerHTML = "";
+        setTimeout(() => {
+            dibujarTablaFiguras(listaFiguras, esListaOriginal);
+        }, 1000); //la tabla se muestra 1seg despues
+    }
 } //actualiza la tabla y el area total segun la lista de figuras
 function activarBoton(botonSeleccionado) {
     const listaBotones = [btnVerLista, btnOrdenarAsc, btnOrdenarDesc];
@@ -78,19 +111,19 @@ function activarBoton(botonSeleccionado) {
 btnVerLista.onclick = () => {
     limpiarAlerts();
     activarBoton(btnVerLista);
-    actualizarTablaYTotal(listaFiguras);
+    actualizarTablaYTotal(listaFiguras, false);
     alertVisualizacionYFiltros.textContent = "Se muestra la lista de figuras en el orden en que fueron agregadas";
 };
 btnOrdenarAsc.onclick = () => {
     limpiarAlerts();
     activarBoton(btnOrdenarAsc);
-    actualizarTablaYTotal(listaFiguras);
+    actualizarTablaYTotal(listaFiguras, false);
     alertVisualizacionYFiltros.textContent = "Se muestra la lista de figuras ordenadas de forma ascendente por area";
 };
 btnOrdenarDesc.onclick = () => {
     limpiarAlerts();
     activarBoton(btnOrdenarDesc);
-    actualizarTablaYTotal(listaFiguras);
+    actualizarTablaYTotal(listaFiguras, false);
     alertVisualizacionYFiltros.textContent = "Se muestra la lista de figuras ordenadas de forma descendente por area";
 };
 
@@ -100,19 +133,20 @@ let btnBuscarID = document.getElementById("btn-buscar-id");
 btnBuscarID.onclick = () => {
     limpiarAlerts();
     let idBuscado = parseInt(inputBuscarID.value);
-    if (!esNumeroMayorACero(idBuscado)) {
-        alertVisualizacionYFiltros.textContent = "El ID debe ser un numero entero positivo";
+    if (listaFiguras.length == 0) {
+        alertMensaje("La lista de figuras esta vacia", "error");
+    } else if (isNaN(idBuscado) || idBuscado < 0) {
+        alertMensaje("El ID debe ser un numero mayor o igual a 0", "warning");
         inputBuscarID.value = "";
     } else {
         const figuraEncontrada = listaFiguras.find((figura) => figura.id == idBuscado);
         if (figuraEncontrada) {
             cuerpoTablaFiguras.innerHTML = "";
-            actualizarTablaYTotal([figuraEncontrada], false); //evito que se guarde/actualice la lista al mostrar la figura encontrada
-            alertVisualizacionYFiltros.textContent =
-                "Se muestra la figura con el ID buscado, si no se encuentra se muestra la lista completa";
+            actualizarTablaYTotal([figuraEncontrada], true, false); //evito que se guarde/actualice la lista al mostrar la figura encontrada
+            alertMensaje("Se encontro la figura con el ID buscado");
         } else {
             actualizarTablaYTotal(listaFiguras);
-            alertVisualizacionYFiltros.textContent = "Figura no encontrada con ese ID";
+            alertMensaje("Figura no encontrada con ese ID", "info");
         }
         inputBuscarID.value = "";
     }
@@ -124,18 +158,19 @@ let btnBuscarArea = document.getElementById("btn-buscar-area");
 btnBuscarArea.onclick = () => {
     limpiarAlerts();
     let areaBuscada = parseFloat(inputBuscarArea.value);
-    if (!esNumeroMayorACero(areaBuscada)) {
-        alertVisualizacionYFiltros.textContent = "El area debe ser un numero mayor a 0";
-        inputBuscarArea.value = "";
+    if (listaFiguras.length == 0) {
+        alertMensaje("La lista de figuras esta vacia", "error");
+    } else if (!esNumeroMayorACero(areaBuscada)) {
+        alertMensaje("El area debe ser un numero mayor a 0", "warning");
     } else {
         const figurasEncontradas = listaFiguras.filter((figura) => figura.area == areaBuscada);
         if (figurasEncontradas.length > 0) {
             cuerpoTablaFiguras.innerHTML = "";
-            actualizarTablaYTotal(figurasEncontradas, false); //evito que se guarde/actualice la lista al mostrar las areas
-            alertVisualizacionYFiltros.textContent = "Se muestran la lista de figuras con el area buscada";
+            actualizarTablaYTotal(figurasEncontradas, true, false); //evito que se guarde/actualice la lista al mostrar las areas
+            alertMensaje("Se muestran la lista de figuras con el area buscada");
         } else {
             actualizarTablaYTotal(listaFiguras);
-            alertVisualizacionYFiltros.textContent = "No se encontraron figuras con esa area";
+            alertMensaje("No se encontraron figuras con esa area", "info");
         }
         inputBuscarArea.value = "";
     }
@@ -146,11 +181,11 @@ let btnBorrarPrimeraFigura = document.getElementById("btn-borrar-primera");
 btnBorrarPrimeraFigura.onclick = () => {
     limpiarAlerts();
     if (listaFiguras.length === 0) {
-        alertEdicionYEliminacion.textContent = "La lista de figuras esta vacia";
+        alertMensaje("La lista de figuras esta vacia", "error");
     } else {
         listaFiguras.shift();
         actualizarTablaYTotal(listaFiguras);
-        alertEdicionYEliminacion.textContent = "Se borro la primera figura de la lista";
+        alertMensajeCorto("Se borro la primera figura de la lista", "right", "top");
     }
 };
 
@@ -159,11 +194,11 @@ let btnBorrarUltimaFigura = document.getElementById("btn-borrar-ultima");
 btnBorrarUltimaFigura.onclick = () => {
     limpiarAlerts();
     if (listaFiguras.length === 0) {
-        alertEdicionYEliminacion.textContent = "La lista de figuras esta vacia";
+        alertMensaje("La lista de figuras esta vacia", "error");
     } else {
         listaFiguras.pop();
         actualizarTablaYTotal(listaFiguras);
-        alertEdicionYEliminacion.textContent = "Se borro la ultima figura de la lista";
+        alertMensajeCorto("Se borro la ultima figura de la lista", "right", "top");
     }
 };
 
@@ -173,17 +208,20 @@ let btnBorrarIndice = document.getElementById("btn-borrar-indice");
 btnBorrarIndice.onclick = () => {
     limpiarAlerts();
     let indiceBorrar = parseInt(inputBorrarIndice.value);
-    if (indiceBorrar >= listaFiguras.length || isNaN(indiceBorrar) || indiceBorrar < 0) {
-        alertEdicionYEliminacion.textContent =
-            "El indice debe ser un numero entero positivo menor al tamaño de la lista";
+    if (listaFiguras.length == 0) {
+        alertMensaje("La lista de figuras esta vacia", "error");
+    } else if (indiceBorrar >= listaFiguras.length || isNaN(indiceBorrar) || indiceBorrar < 0) {
+        alertMensaje("El indice debe ser un numero entero positivo menor al tamaño de la lista", "warning");
         inputBorrarIndice.value = "";
     } else {
         listaFiguras.splice(indiceBorrar, 1)[0];
         actualizarTablaYTotal(listaFiguras);
         inputBorrarIndice.value = "";
-        alertEdicionYEliminacion.textContent = "Se borro la figura del indice ingresado";
+        alertMensajeCorto("Se borro la figura del indice ingresado", "right", "top");
     }
 };
+
+const esIndiceValido = (indice, tamañoLista) => indice >= tamañoLista || isNaN(indice) || indice < 0;
 
 //BOTON REEMPLAZAR FIGURA POR INDICE
 let inputReemplazarIndice = document.getElementById("input-indice-reemplazar");
@@ -195,12 +233,15 @@ btnReemplazarFigura.onclick = () => {
     let indiceReemplazar = parseInt(inputReemplazarIndice.value);
     let nuevaArea = parseFloat(inputReemplazarArea.value);
     let nuevaCantidad = Number(inputReemplazarCantidad.value);
-    if (indiceReemplazar >= listaFiguras.length || isNaN(indiceReemplazar) || indiceReemplazar < 0) {
-        alertEdicionYEliminacion.textContent =
-            "El indice debe ser un numero entero positivo menor al tamaño de la lista";
-        inputReemplazarIndice.value = "";
-    } else if (!esNumeroMayorACero(nuevaArea) || !esNumeroMayorACero(nuevaCantidad)) {
-        alertEdicionYEliminacion.textContent = "El area o la cantidad deben ser un numero mayor a 0";
+
+    if (listaFiguras.length == 0) {
+        alertMensaje("La lista de figuras esta vacia", "error");
+    } else if (
+        !esNumeroMayorACero(nuevaArea) ||
+        !esNumeroMayorACero(nuevaCantidad) ||
+        esIndiceValido(indiceReemplazar, listaFiguras.length)
+    ) {
+        alertMensaje("El indice, area o la cantidad deben ser un numero mayor a 0", "warning");
     } else {
         listaFiguras[indiceReemplazar].area = nuevaArea;
         listaFiguras[indiceReemplazar].cantidad = nuevaCantidad;
@@ -208,7 +249,7 @@ btnReemplazarFigura.onclick = () => {
         inputReemplazarIndice.value = "";
         inputReemplazarArea.value = "";
         inputReemplazarCantidad.value = "";
-        alertEdicionYEliminacion.textContent = "Se reemplazo el area y la cantidad de la figura del indice ingresado";
+        alertMensaje("Se reemplazo el area y la cantidad de la figura del indice ingresado");
     }
 };
 
@@ -216,38 +257,38 @@ btnReemplazarFigura.onclick = () => {
 let inputConvertirIndice = document.getElementById("input-indice-convertir");
 let btnConvertirAMetros = document.getElementById("btn-convertir-a-metros");
 let btnConvertirACentimetros = document.getElementById("btn-convertir-a-cm");
-btnConvertirAMetros.onclick = () => {
-    limpiarAlerts();
-    let indiceConvertir = parseInt(inputConvertirIndice.value);
-    if (indiceConvertir >= listaFiguras.length || isNaN(indiceConvertir) || indiceConvertir < 0) {
-        alertEdicionYEliminacion.textContent =
-            "El indice debe ser un numero entero positivo menor al tamaño de la lista";
-        inputConvertirIndice.value = "";
-    } else if (listaFiguras[indiceConvertir].unidad == unidadM) {
-        alertEdicionYEliminacion.textContent = "la figura ya esta en metros cuadrados";
-        inputConvertirIndice.value = "";
+
+function convertirAreaFigura(indice, unidadDestino, factor) {
+    const figura = listaFiguras[indice];
+    if (figura.unidad === unidadDestino) {
+        alertMensaje(`La figura ya está en ${unidadDestino}`, "warning");
     } else {
-        listaFiguras[indiceConvertir].convertirAMetrosCuadrados();
+        figura.area = figura.area * factor;
+        figura.unidad = unidadDestino;
+        guardarLista();
         actualizarTablaYTotal(listaFiguras);
         inputConvertirIndice.value = "";
-        alertEdicionYEliminacion.textContent = "Se convirtio el area de la figura del indice a metros cuadrados";
+        alertMensaje(`Se convirtió el área de la figura del índice a ${unidadDestino}`);
+    }
+}
+btnConvertirAMetros.onclick = () => {
+    let indiceConvertir = parseInt(inputConvertirIndice.value);
+    if (listaFiguras.length == 0) {
+        alertMensaje("La lista de figuras esta vacia", "error");
+    } else if (esIndiceValido(indiceConvertir, listaFiguras.length)) {
+        alertMensaje("El indice debe ser un numero entero positivo menor al tamaño de la lista", "warning");
+    } else {
+        convertirAreaFigura(indiceConvertir, unidadM, 1 / 10000);
     }
 };
 btnConvertirACentimetros.onclick = () => {
-    limpiarAlerts();
     let indiceConvertir = parseInt(inputConvertirIndice.value);
-    if (indiceConvertir >= listaFiguras.length || isNaN(indiceConvertir) || indiceConvertir < 0) {
-        alertEdicionYEliminacion.textContent =
-            "El indice debe ser un numero entero positivo menor al tamaño de la lista";
-        inputConvertirIndice.value = "";
-    } else if (listaFiguras[indiceConvertir].unidad == unidadPorDefecto) {
-        alertEdicionYEliminacion.textContent = "la figura ya esta en centimetros cuadrados";
-        inputConvertirIndice.value = "";
+    if (listaFiguras.length == 0) {
+        alertMensaje("La lista de figuras esta vacia", "error");
+    } else if (esIndiceValido(indiceConvertir, listaFiguras.length)) {
+        alertMensaje("El indice debe ser un numero entero positivo menor al tamaño de la lista", "warning");
     } else {
-        listaFiguras[indiceConvertir].convertirACentimetrosCuadrados();
-        actualizarTablaYTotal(listaFiguras);
-        inputConvertirIndice.value = "";
-        alertEdicionYEliminacion.textContent = "Se convirtio el area de la figura del indice a centimetros cuadrados";
+        convertirAreaFigura(indiceConvertir, unidadPorDefecto, 10000);
     }
 };
 
@@ -258,7 +299,7 @@ btnBorrarLista.onclick = () => {
     limpiarAlerts();
 
     if (listaFiguras.length === 0) {
-        alertTablaFiguras.textContent = "La lista de figuras ya esta vacia";
+        alertMensaje("La lista de figuras ya esta vacia", "warning");
     } else if (!btnBorrarLista.classList.contains("boton-personal-rojo")) {
         btnBorrarLista.classList.remove("boton-personal"); //primer click
         btnBorrarLista.classList.add("boton-personal-rojo");
@@ -275,6 +316,7 @@ btnBorrarLista.onclick = () => {
 
         labelBorrar.textContent = "Borrar lista";
         alertTablaFiguras.textContent = "Se borraron todas las figuras de la lista";
+        alertMensaje("Se borraron todas las figuras de la lista");
     }
 };
 

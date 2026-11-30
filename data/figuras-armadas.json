@@ -1,0 +1,56 @@
+[
+    {
+        "id": 101,
+        "nombre": "circulo",
+        "area": 1,
+        "unidad": "cm^2",
+        "color": "rojo",
+        "cantidad": 1,
+        "img": "../assets/img/circulo-rojo.png"
+    },
+    {
+        "id": 100,
+        "nombre": "cuadrado",
+        "area": 1,
+        "unidad": "cm^2",
+        "color": "rojo",
+        "cantidad": 1,
+        "img": "../assets/img/cuadrado-verde.png"
+    },
+    {
+        "id": 102,
+        "nombre": "rectangulo",
+        "area": 1,
+        "unidad": "cm^2",
+        "color": "verde",
+        "cantidad": 1,
+        "img": "../assets/img/rectangulo-azul.png"
+    },
+    {
+        "id": 104,
+        "nombre": "circulo",
+        "area": 10,
+        "unidad": "cm^2",
+        "color": "rojo",
+        "cantidad": 1,
+        "img": "../assets/img/circulo-rojo.png"
+    },
+    {
+        "id": 103,
+        "nombre": "cuadrado",
+        "area": 10,
+        "unidad": "cm^2",
+        "color": "azul",
+        "cantidad": 1,
+        "img": "../assets/img/cuadrado-verde.png"
+    },
+    {
+        "id": 105,
+        "nombre": "rectangulo",
+        "area": 10,
+        "unidad": "cm^2",
+        "color": "verde",
+        "cantidad": 1,
+        "img": "../assets/img/rectangulo-azul.png"
+    }
+]

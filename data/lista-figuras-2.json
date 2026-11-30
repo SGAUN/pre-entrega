@@ -1,0 +1,18 @@
+[
+  {
+    "id": 203,
+    "nombre": "cuadrado",
+    "area": 4,
+    "unidad": "cm^2",
+    "color": "rojo",
+    "cantidad": 4
+  },
+  {
+    "id": 204,
+    "nombre": "circulo",
+    "area": 50.26548245743669,
+    "unidad": "cm^2",
+    "color": "azul",
+    "cantidad": 2
+  }
+]
