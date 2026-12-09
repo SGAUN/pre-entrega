@@ -59,37 +59,35 @@ function vincularBotonesEliminarEnTabla(listaFiguras) {
 }
 const buscarBotonActivo = (listaBotones) => listaBotones.find((boton) => boton.classList.contains("activo")) || null; //busca el boton activo de una lista de botones y lo devuelve
 
-function dibujarTablaFiguras(listaFiguras, esListaOriginal = true) {
+function dibujarTablaFiguras(listaProductos, esListaOriginal = true) {
     cuerpoTablaFiguras.innerHTML = "";
-    let areaTotal = 0;
-    let copiaListaFiguras = [...listaFiguras]; //no quiero modificar la lista original
+    let totalCarrito = 0;
+    let monedaTotal = listaProductos[0]?.moneda ?? "ARS";
+    let copiaListaProductos = [...listaProductos]; //no quiero modificar la lista original
 
     let botonActivo = buscarBotonActivo([btnVerLista, btnOrdenarAsc, btnOrdenarDesc]);
-    botonActivo == btnOrdenarAsc && (copiaListaFiguras = listaFiguras.toSorted((a, b) => a.area - b.area)); //muestra la lista segun
-    botonActivo == btnOrdenarDesc && (copiaListaFiguras = listaFiguras.toSorted((a, b) => b.area - a.area)); //el boton seleccionado de orden
+    botonActivo == btnOrdenarAsc && (copiaListaProductos = listaProductos.toSorted((a, b) => a.precio - b.precio)); //muestra la lista segun
+    botonActivo == btnOrdenarDesc && (copiaListaProductos = listaProductos.toSorted((a, b) => b.precio - a.precio)); //el boton seleccionado de orden
 
-    copiaListaFiguras.forEach((figura) => {
-        let indiceOriginal = listaFiguras.indexOf(figura); //busca el indice real de la lista original
-        let areaFigura = figura.unidad == unidadM ? figura.area * 10000 : figura.area;
-        areaTotal += areaFigura * figura.cantidad;
-        let { id, nombre, area, unidad, color, cantidad } = figura; //destructuring
+    copiaListaProductos.forEach((producto) => {
+        let indiceOriginal = listaProductos.indexOf(producto); //busca el indice real de la lista original
+        let { id, nombre, categoria, precio, moneda, cantidad } = producto; //destructuring
+        let subTotal = cantidad * precio;
+        totalCarrito += subTotal;
         let fila = document.createElement("tr");
         fila.innerHTML = `  <td><button class="boton-eliminar-tabla" id="figura-${indiceOriginal}">Eliminar</button></td>
                             <td>${indiceOriginal}</td>
                             <td>${id}</td>
                             <td>${nombre}</td>
-                            <td>${color}</td>
+                            <td>${categoria}</td>
                             <td>${cantidad}</td>
-                            <td>${area.toFixed(2)}</td>
-                            <td>${unidad}</td>`;
+                            <td>${precio.toFixed(2)} ${moneda}</td>
+                            <td>${subTotal.toFixed(2)} ${moneda}</td>`;
         cuerpoTablaFiguras.appendChild(fila);
     });
-    spanAreaTotal.textContent =
-        areaTotal > 1000
-            ? `${(areaTotal / 10000).toFixed(2)} ${unidadM}`
-            : `${areaTotal.toFixed(2)} ${unidadPorDefecto}`;
-    esListaOriginal && guardarLista(); //solo lo guardo si "listaFiguras" es la lista original
-    vincularBotonesEliminarEnTabla(listaFiguras); //le doy funcion a los botones de eliminar de la tabla
+    spanAreaTotal.textContent = `${totalCarrito.toFixed(2)} ${monedaTotal}`;
+    esListaOriginal && guardarLista(); //solo lo guardo si "listaProductos" es la lista original
+    vincularBotonesEliminarEnTabla(listaProductos); //le doy funcion a los botones de eliminar de la tabla
     alertTablaFiguras.textContent = "";
 }
 function actualizarTablaYTotal(listaFiguras, animarCarga = true, esListaOriginal = true) {
@@ -320,4 +318,4 @@ btnBorrarLista.onclick = () => {
     }
 };
 
-actualizarTablaYTotal(listaFiguras); //al cargar la pagina muestro la lista de figuras
+actualizarTablaYTotal(listaProductos); //al cargar la pagina muestro la lista de figuras

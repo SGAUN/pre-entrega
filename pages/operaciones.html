@@ -65,24 +65,20 @@
         <!-- main: Contenido principal -->
         <main>
             <!-- Seccion: añadir conjunto de figuras -->
-            <h2 id="operaciones">Operaciones: añadir conjunto de figuras</h2>
+            <h2 id="operaciones">Muebles edicion limitada</h2>
             <section class="container-xxl">
                 <div class="row">
                     <div class="col-xl-6 celda-grilla">
                         <article class="card bg-oscuro">
-                            <img src="../assets/img/ejemplo-2-circulos-1-rectangulo.png" class="estilo-modos-img" />
+                            <img src="../assets/img/muebles-armados-silla-simple.png" class="estilo-modos-img" />
                             <div class="card-body">
-                                <h3>
-                                    2 circulos de radio 10cm
-                                    <br />
-                                    1 rectangulo de 10x20cm
-                                </h3>
+                                <h3>Silla de Taller</h3>
                                 <div class="input-group">
-                                    <button class="btn boton-personal" id="btn-agregar-figura-1">
-                                        Agregar Figuras
+                                    <button class="btn boton-personal" id="btn-agregar-silla-taller">
+                                        Agregar al carrito
                                     </button>
-                                    <span class="input-group-text msg-conjunto" id="alert-agregar-conjunto-figuras-1">
-                                        Figuras disponibles
+                                    <span class="input-group-text msg-conjunto" id="alert-agregar-silla-taller">
+                                        Stock disponible
                                     </span>
                                 </div>
                             </div>
@@ -90,19 +86,47 @@
                     </div>
                     <div class="col-xl-6 celda-grilla">
                         <article class="card bg-oscuro">
-                            <img src="../assets/img/ejemplo-4-cuadrados-2-circulos.png" class="estilo-modos-img" />
+                            <img src="../assets/img/muebles-armados-mesa-simple.png" class="estilo-modos-img" />
                             <div class="card-body">
-                                <h3>
-                                    4 cuadrados de lado 2cm
-                                    <br />
-                                    2 circulos de radio 4cm
-                                </h3>
+                                <h3>Mesa Auxiliar Eje Central</h3>
                                 <div class="input-group">
-                                    <button class="btn boton-personal" id="btn-agregar-figura-2">
-                                        Agregar Figuras
+                                    <button class="btn boton-personal" id="btn-agregar-mesa-auxiliar">
+                                        Agregar al carrito
                                     </button>
-                                    <span class="input-group-text msg-conjunto" id="alert-agregar-conjunto-figuras-2">
-                                        Figuras disponibles
+                                    <span class="input-group-text msg-conjunto" id="alert-agregar-mesa-auxiliar">
+                                        Stock disponible
+                                    </span>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col-xl-6 celda-grilla">
+                        <article class="card bg-oscuro">
+                            <img src="../assets/img/muebles-armados-mesa-grande.png" class="estilo-modos-img" />
+                            <div class="card-body">
+                                <h3>Mesa de Trabajo 4 Plazas</h3>
+                                <div class="input-group">
+                                    <button class="btn boton-personal" id="btn-agregar-mesa-trabajo">
+                                        Agregar al carrito
+                                    </button>
+                                    <span class="input-group-text msg-conjunto" id="alert-agregar-mesa-trabajo">
+                                        Stock disponible
+                                    </span>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col-xl-6 celda-grilla">
+                        <article class="card bg-oscuro">
+                            <img src="../assets/img/muebles-armados-libreria-simple.png" class="estilo-modos-img" />
+                            <div class="card-body">
+                                <h3>Librería Bastidor Abierto</h3>
+                                <div class="input-group">
+                                    <button class="btn boton-personal" id="btn-agregar-libreria-bastidor">
+                                        Agregar al carrito
+                                    </button>
+                                    <span class="input-group-text msg-conjunto" id="alert-agregar-libreria-bastidor">
+                                        Stock disponible
                                     </span>
                                 </div>
                             </div>
@@ -112,13 +136,13 @@
             </section>
 
             <!-- Seccion: añadir figuras individuales -->
-            <h2>Operaciones: añadir figuras individuales</h2>
+            <h2>Cortes a medida</h2>
             <section class="container-xxl">
                 <div class="row">
                     <div class="col-xl-6 celda-grilla">
                         <article class="card bg-oscuro">
                             <div class="card-body">
-                                <h3>Añadir Circulo</h3>
+                                <h3>Corte Circular</h3>
                                 <div class="input-group">
                                     <span class="input-group-text">Radio (cm)</span>
                                     <input min="0" type="number" class="form-control" id="input-radio-circulo" />
@@ -132,7 +156,7 @@
                     <div class="col-xl-6 celda-grilla">
                         <article class="card bg-oscuro">
                             <div class="card-body">
-                                <h3>Añadir Cuadrado</h3>
+                                <h3>Corte Cuadrado</h3>
                                 <div class="input-group">
                                     <span class="input-group-text">Lado (cm)</span>
                                     <input min="0" type="number" class="form-control" id="input-lado-cuadrado" />
@@ -146,7 +170,7 @@
                     <div class="col-xl-6 celda-grilla">
                         <article class="card bg-oscuro">
                             <div class="card-body">
-                                <h3>Añadir Rectangulo</h3>
+                                <h3>Corte Rectangular</h3>
                                 <div class="input-group">
                                     <span class="input-group-text">Base (cm)</span>
                                     <input min="0" type="number" class="form-control" id="input-base-rectangulo" />
@@ -162,7 +186,7 @@
                     <div class="col-xl-6 celda-grilla">
                         <article class="card bg-oscuro">
                             <div class="card-body">
-                                <h3>Añadir area personalizada</h3>
+                                <h3>Corte personalizado</h3>
                                 <div class="input-group">
                                     <span class="input-group-text">Area (cm)</span>
                                     <input min="0" type="number" class="form-control" id="input-area-personalizada" />
@@ -174,15 +198,12 @@
                         </article>
                     </div>
                 </div>
-                <p id="alert-añadir-figuras-individuales"></p>
             </section>
 
             <!-- Seccion: Figuras armadas -->
-            <h2>Operaciones: Figuras armadas</h2>
+            <h2>Catálogo de herramientas</h2>
             <section class="container-xxl">
-                <div class="row" id="contenedor-figuras-armadas"></div>
-
-                <p id="alert-agregar-figuras-armadas"></p>
+                <div class="row" id="contenedor-catalogo-herramientas"></div>
             </section>
         </main>
 

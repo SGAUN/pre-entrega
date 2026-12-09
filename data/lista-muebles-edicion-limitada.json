@@ -1,0 +1,101 @@
+[
+    {
+        "id": 1,
+        "nombre": "Silla de Taller",
+        "categoria": "muebles-limitado",
+        "stock": 3,
+        "img": "../assets/img/muebles-limitado-silla-de-taller.png",
+        "material": [
+            {
+                "nombre": "corte rectangular",
+                "categoria": "corte mueble",
+                "precio": 1000,
+                "moneda": "ARS",
+                "cantidad": 8
+            },
+            {
+                "nombre": "corte cuadrado",
+                "categoria": "corte mueble",
+                "precio": 1500,
+                "moneda": "ARS",
+                "cantidad": 1
+            },
+            {
+                "nombre": "corte personalizado",
+                "categoria": "corte mueble",
+                "precio": 5000,
+                "moneda": "ARS",
+                "cantidad": 1
+            }
+        ]
+    },
+    {
+        "id": 2,
+        "nombre": "Mesa Auxiliar Eje Central",
+        "categoria": "muebles-limitado",
+        "stock": 3,
+        "img": "../assets/img/muebles-limitado-mesa-auxiliar-eje-central.png",
+        "material": [
+            {
+                "nombre": "corte circular",
+                "categoria": "corte mueble",
+                "precio": 3000,
+                "moneda": "ARS",
+                "cantidad": 2
+            },
+            {
+                "nombre": "corte rectangular",
+                "categoria": "corte mueble",
+                "precio": 2000,
+                "moneda": "ARS",
+                "cantidad": 1
+            }
+        ]
+    },
+    {
+        "id": 3,
+        "nombre": "Mesa de Trabajo 4 Plazas",
+        "categoria": "muebles-limitado",
+        "stock": 3,
+        "img": "../assets/img/muebles-limitado-mesa-de-trabajo-4-plazas.png",
+        "material": [
+            {
+                "nombre": "corte rectangular",
+                "categoria": "corte mueble",
+                "precio": 3500,
+                "moneda": "ARS",
+                "cantidad": 4
+            },
+            {
+                "nombre": "corte cuadrado",
+                "categoria": "corte mueble",
+                "precio": 1250,
+                "moneda": "ARS",
+                "cantidad": 4
+            }
+        ]
+    },
+    {
+        "id": 4,
+        "nombre": "Librería Bastidor Abierto",
+        "categoria": "muebles-limitado",
+        "stock": 3,
+        "img": "../assets/img/muebles-limitado-libreria-bastidor-abierto.png",
+        "material": [
+            {
+                "nombre": "corte rectangular",
+                "categoria": "corte mueble",
+                "precio": 2500,
+                "moneda": "ARS",
+                "cantidad": 6
+            },
+            {
+                "nombre": "corte personalizado",
+                "categoria": "corte mueble",
+                "precio": 4500,
+                "moneda": "ARS",
+                "cantidad": 2
+            }
+        ]
+    }
+]

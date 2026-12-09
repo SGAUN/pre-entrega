@@ -1,7 +1,7 @@
 function mostrarRecordatorioOperaciones() {
     setInterval(() => {
         Toastify({
-            text: "Tip: las areas agregadas se veran en la pestaña [Editor]",
+            text: "Recordatorio: los productos agregados se veran en la pestaña [Carrito]",
             duration: 8000,
             gravity: "bottom",
             position: "left",
@@ -19,39 +19,41 @@ function mostrarRecordatorioOperaciones() {
 }
 mostrarRecordatorioOperaciones();
 
-const sonIguales2Figuras = (figura1, figura2) =>
-    `${figura1.nombre}|${figura1.area}|${figura1.unidad}|${figura1.color}` ==
-    `${figura2.nombre}|${figura2.area}|${figura2.unidad}|${figura2.color}`; //compara si 2 figuras son iguales
+//compara si 2 productos son iguales
+const sonIguales2Productos = (producto1, producto2) =>
+    `${producto1.nombre}|${producto1.categoria}|${producto1.precio}|${producto1.moneda}` ==
+    `${producto2.nombre}|${producto2.categoria}|${producto2.precio}|${producto2.moneda}`;
 
-function agregarFigura(listaFiguras, ...nuevasFiguras) {
-    nuevasFiguras.forEach((nuevaFigura) => {
-        let figuraExistente = listaFiguras.find((figuraEnLista) => sonIguales2Figuras(figuraEnLista, nuevaFigura));
-        figuraExistente ? (figuraExistente.cantidad += nuevaFigura.cantidad) : listaFiguras.push(nuevaFigura);
+// agrega uno o varios productos a la lista, y si existe aumenta la cantidad (1ra forma de agregar producto)
+function agregarProducto(listaProductos, ...nuevosProductos) {
+    nuevosProductos.forEach((productoNuevo) => {
+        let productoExistente = listaProductos.find((productoEnLista) =>
+            sonIguales2Productos(productoEnLista, productoNuevo),
+        );
+        productoExistente ? (productoExistente.cantidad += productoNuevo.cantidad) : listaProductos.push(productoNuevo);
     });
     guardarLista();
-} //agrega una o varias figuras a la lista, y si existe aumenta la cantidad (1ra forma de agregar figura)
+}
 
-//BOTON DE AGREGAR FIGURA 1 y 2
-const urlListaFiguras1 = "../data/lista-figuras-1.json"; //cambiar algo de la ruta para
-const urlListaFiguras2 = "../data/lista-figuras-2.json"; //verificar error de carga de figuras
-let alertAñadirConjuntoDeFiguras1 = document.getElementById("alert-agregar-conjunto-figuras-1");
-let alertAñadirConjuntoDeFiguras2 = document.getElementById("alert-agregar-conjunto-figuras-2");
-function agregarConjuntosDeFiguras(listaFiguras, listaFigurasAñadir) {
-    const FigurasParaAgregar = listaFigurasAñadir.map(
-        (figura) => new Figura2D(figura.nombre, figura.area, figura.unidad, figura.color, figura.cantidad),
-    ); //por cada elemento de la listaFigurasAñadir lo convierte en un objeto Figura2D y lo guardo en un array
-    agregarFigura(listaFiguras, ...FigurasParaAgregar); //ese array lo paso elemento por elemento y lo agrega
-} //carga a la listaFiguras los datos de la listaFigurasAñadir
-let btnAgregarFigura1 = document.getElementById("btn-agregar-figura-1");
-async function obtenerListaFiguras(listaFiguras, URL, textoMensaje) {
-    textoMensaje.textContent = "[?] Agregando figuras...";
+//BOTONES DE AGREGAR LISTA MUEBLES
+const urlListaMuebles = "../data/lista-muebles-edicion-limitada.json";
+function agregarMaterialMuebles(listaProductos, listaProductosAñadir) {
+    const FigurasParaAgregar = listaProductosAñadir.map(
+        (material) =>
+            new Producto(material.nombre, material.categoria, material.precio, material.moneda, material.cantidad),
+    ); //por cada elemento de la listaProductosAñadir lo convierte en un objeto Figura2D y lo guardo en un array
+    agregarProducto(listaProductos, ...FigurasParaAgregar); //ese array lo paso elemento por elemento y lo agrega
+} //carga a la listaProductos los datos de la listaProductosAñadir
+async function obtenerListaProductos(listaProductos, id, textoMensaje) {
+    textoMensaje.textContent = "[?] Agregando productos...";
     try {
-        const response = await fetch(URL);
+        const response = await fetch(urlListaMuebles);
         const data = await response.json();
-        agregarConjuntosDeFiguras(listaFiguras, data);
+        const muebleEncontrado = data.find((mueble) => mueble.id == id); //segun la id busco el mueble
+        agregarMaterialMuebles(listaProductos, muebleEncontrado.material); //al encontrarlo agrego la lista de materiales
         setTimeout(() => {
-            textoMensaje.textContent = "[O] Se agregaron las figuras!";
-            alertMensaje("Se agregaron las figuras del conjunto", "success");
+            textoMensaje.textContent = "[O] Se agregaron los productos!";
+            alertMensaje("Se agregaron los productos del conjunto", "success");
         }, 1000);
     } catch (error) {
         textoMensaje.textContent = "[X] Error al cargar las figuras";
@@ -63,15 +65,35 @@ async function obtenerListaFiguras(listaFiguras, URL, textoMensaje) {
         }, 3000);
     }
 }
-btnAgregarFigura1.onclick = () => {
-    obtenerListaFiguras(listaFiguras, urlListaFiguras1, alertAñadirConjuntoDeFiguras1);
+//BOTON DE AGREGAR SILLA TALLER
+let btnAgregarSillaTaller = document.getElementById("btn-agregar-silla-taller");
+let alertAñadirSillaTaller = document.getElementById("alert-agregar-silla-taller");
+btnAgregarSillaTaller.onclick = () => {
+    obtenerListaProductos(listaProductos, 1, alertAñadirSillaTaller);
 }; //al hacer click carga figuras
-let btnAgregarFigura2 = document.getElementById("btn-agregar-figura-2");
-btnAgregarFigura2.onclick = () => {
-    obtenerListaFiguras(listaFiguras, urlListaFiguras2, alertAñadirConjuntoDeFiguras2);
+//BOTON DE AGREGAR MESA AUXILIAR
+let btnAgregarMesaAuxiliar = document.getElementById("btn-agregar-mesa-auxiliar");
+let alertAñadirMesaAuxiliar = document.getElementById("alert-agregar-mesa-auxiliar");
+btnAgregarMesaAuxiliar.onclick = () => {
+    obtenerListaProductos(listaProductos, 2, alertAñadirMesaAuxiliar);
+}; //al hacer click carga figuras
+//BOTON DE AGREGAR MESA DE TRABAJO
+let btnAgregarMesaTrabajo = document.getElementById("btn-agregar-mesa-trabajo");
+let alertAñadirMesaTrabajo = document.getElementById("alert-agregar-mesa-trabajo");
+btnAgregarMesaTrabajo.onclick = () => {
+    obtenerListaProductos(listaProductos, 3, alertAñadirMesaTrabajo);
+}; //al hacer click carga figuras
+//BOTON DE AGREGAR LIBRERIA BASTIDOR
+let btnAgregarLibreriaBastidor = document.getElementById("btn-agregar-libreria-bastidor");
+let alertAñadirLibreriaBastidor = document.getElementById("alert-agregar-libreria-bastidor");
+btnAgregarLibreriaBastidor.onclick = () => {
+    obtenerListaProductos(listaProductos, 4, alertAñadirLibreriaBastidor);
 }; //al hacer click carga figuras
 
-//BOTON DE AGREGAR CIRCULO
+const precioPorCm2 = 20;
+const categoriaCorte = "corte a medida";
+const monedaCorte = "ARS";
+//BOTON DE AGREGAR CORTE CIRCULAR
 let inputRadioCirculo = document.getElementById("input-radio-circulo");
 let btnAgregarCirculo = document.getElementById("btn-agregar-circulo");
 btnAgregarCirculo.onclick = () => {
@@ -80,8 +102,9 @@ btnAgregarCirculo.onclick = () => {
         alertMensaje("El radio debe ser un numero mayor a 0", "warning");
     } else {
         const areaCirculo = pi * radio ** 2;
-        const nuevaFigura = new Figura2D("circulo", areaCirculo, unidadPorDefecto, obtenerColor("circulo"));
-        agregarFigura(listaFiguras, nuevaFigura);
+        const precioCorte = areaCirculo * precioPorCm2;
+        const nuevoCorte = new Producto("corte circular", categoriaCorte, precioCorte, monedaCorte, 1);
+        agregarProducto(listaProductos, nuevoCorte);
         inputRadioCirculo.value = "";
         alertMensaje("Se agrego un circulo a la lista de figuras");
     }
@@ -95,7 +118,8 @@ btnAgregarCuadrado.onclick = () => {
     if (!esNumeroMayorACero(lado)) {
         alertMensaje("El lado del cuadrado debe ser un numero mayor a 0", "warning");
     } else {
-        agregarFigura(listaFiguras, new Figura2D("cuadrado", lado ** 2, unidadPorDefecto, obtenerColor("cuadrado")));
+        const precioCuadrado = lado ** 2 * precioPorCm2;
+        agregarProducto(listaProductos, new Producto("corte cuadrado", categoriaCorte, precioCuadrado, monedaCorte, 1));
         alertMensaje("Se agrego un cuadrado a la lista de figuras");
         inputLadoCuadrado.value = "";
     }
@@ -113,7 +137,11 @@ btnAgregarRectangulo.onclick = () => {
     } else if (!esNumeroMayorACero(altura)) {
         alertMensaje("La altura del rectangulo debe ser un numero mayor a 0", "warning");
     } else {
-        agregarFigura(listaFiguras, new Figura2D("rectangulo", base * altura, unidadPorDefecto, obtenerColor("rectangulo")));
+        const precioRectangulo = base * altura * precioPorCm2;
+        agregarProducto(
+            listaProductos,
+            new Producto("corte rectangular", categoriaCorte, precioRectangulo, monedaCorte, 1),
+        );
         alertMensaje("Se agrego un rectangulo a la lista de figuras");
         inputBaseRectangulo.value = "";
         inputAlturaRectangulo.value = "";
@@ -128,22 +156,38 @@ btnAreaPersonalizado.onclick = () => {
     if (!esNumeroMayorACero(area)) {
         alertMensaje("El area personalizada debe ser un numero mayor a 0", "warning");
     } else {
-        agregarFigura(listaFiguras, new Figura2D("personalizado", area, unidadPorDefecto, obtenerColor("personalizado")));
+        const precioAreaPersonalizada = area * precioPorCm2;
+        agregarProducto(
+            listaProductos,
+            new Producto("corte personalizado", categoriaCorte, precioAreaPersonalizada, monedaCorte, 1),
+        );
         alertMensaje("Se agrego el area personalizada a la lista de figuras");
         inputAreaPersonalizada.value = "";
     }
 };
 
-let contenedorFigurasArmadas = document.getElementById("contenedor-figuras-armadas");
-function agregarFiguraArmada(figurasArmadas) {
+/**
+ *
+ *
+ *
+ *
+ *
+ */
+let contenedorCatalogoHerramientas = document.getElementById("contenedor-catalogo-herramientas");
+function agregarHerramienta(listaHerramienta) {
     let botonAgregarFiguraArmada = document.querySelectorAll(".btn-agregar-figura-armada");
     botonAgregarFiguraArmada.forEach((boton) => {
         boton.onclick = (e) => {
-            const figuraID = parseInt(e.currentTarget.id.split("-")[3]);
-            const figura = figurasArmadas.find((figura) => figura.id == figuraID);
-            const nuevaFigura = new Figura2D(figura.nombre, figura.area, figura.unidad, figura.color, figura.cantidad);
-            agregarFigura(listaFiguras, nuevaFigura);
-            guardarLista();
+            const herramientaID = parseInt(e.currentTarget.id.split("-")[3]);
+            const herramientaEncontrada = listaHerramienta.find((figura) => figura.id == herramientaID);
+            const nuevoProducto = new Producto(
+                herramientaEncontrada.nombre,
+                herramientaEncontrada.categoria,
+                herramientaEncontrada.precio,
+                herramientaEncontrada.moneda,
+                herramientaEncontrada.cantidad,
+            );
+            agregarProducto(listaProductos, nuevoProducto);
             alertMensaje(`Se agrego una figuraa la lista de figuras`);
         };
     });
@@ -155,17 +199,17 @@ function renderFigurasArmadas(listaFigurasArmadas) {
         card.innerHTML = `  <article class="card bg-oscuro">
                                 <img src="${figura.img}" class="estilo-modos-img"/>
                                 <div class="card-body">
-                                    <h3>Figura: ${figura.nombre} de area ${figura.area} ${figura.unidad}</h3>
-                                    <button class="btn boton-personal btn-agregar-figura-armada" id="btn-agregar-figura-${figura.id}">Agregar Figura</button>
+                                    <h3>${figura.nombre}</h3>
+                                    <button class="btn boton-personal btn-agregar-figura-armada" id="btn-agregar-figura-${figura.id}">Agregar al carrito</button>
                                 </div>
                             </article>`;
-        contenedorFigurasArmadas.appendChild(card);
+        contenedorCatalogoHerramientas.appendChild(card);
     });
-    agregarFiguraArmada(listaFigurasArmadas);
+    agregarHerramienta(listaFigurasArmadas);
 }
 async function cargarFigurasArmadas() {
     try {
-        const response = await fetch("../data/figuras-armadas.json");
+        const response = await fetch("../data/lista-herramientas.json");
         const data = await response.json();
         renderFigurasArmadas(data);
     } catch (error) {
