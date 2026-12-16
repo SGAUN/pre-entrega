@@ -38,8 +38,8 @@ let btnVerLista = document.getElementById("btn-ver-lista");
 let btnOrdenarAsc = document.getElementById("btn-ordenar-asc");
 let btnOrdenarDesc = document.getElementById("btn-ordenar-desc");
 function vincularBotonesEliminarEnTabla(listaProductos) {
-    let botonEliminar = document.querySelectorAll(".boton-eliminar-tabla");
-    botonEliminar.forEach((boton) => {
+    let botonesEliminar = document.querySelectorAll(".boton-eliminar-tabla");
+    botonesEliminar.forEach((boton) => {
         boton.onclick = (e) => {
             limpiarAlerts();
             const botonId = e.currentTarget.id;
@@ -89,11 +89,11 @@ function dibujarTablaProductos(listaProductos, esListaOriginal = true) {
                             <td>${nombre}</td>
                             <td>${categoria}</td>
                             <td>${cantidad}</td>
-                            <td>${precio} ${moneda}</td>
-                            <td>${subTotal} ${moneda}</td>`;
+                            <td>${precio.toFixed(2)} ${moneda}</td>
+                            <td>${subTotal.toFixed(2)} ${moneda}</td>`;
         cuerpoTablaProductos.appendChild(fila);
     });
-    spanPrecioTotal.textContent = `${totalCarrito} ARS`; //muestro el total en ARS
+    spanPrecioTotal.textContent = `${totalCarrito.toFixed(0)} ARS`; //muestro el total en ARS
     esListaOriginal && guardarLista(); //solo lo guardo si "listaProductos" es la lista original
     vincularBotonesEliminarEnTabla(listaProductos); //le doy funcion a los botones de eliminar de la tabla
     alertTablaProductos.textContent = "";
@@ -163,8 +163,8 @@ btnBuscarID.onclick = () => {
 
 //BOTON BUSCAR POR PRECIO
 let inputBuscarPrecio = document.getElementById("input-buscar-precio");
-let btnBuscarProducto = document.getElementById("btn-buscar-precio");
-btnBuscarProducto.onclick = () => {
+let btnBuscarPrecio = document.getElementById("btn-buscar-precio");
+btnBuscarPrecio.onclick = () => {
     limpiarAlerts();
     let precioBuscado = parseFloat(inputBuscarPrecio.value);
     if (listaProductos.length == 0) {
@@ -189,7 +189,7 @@ btnBuscarProducto.onclick = () => {
 let btnBorrarPrimerProducto = document.getElementById("btn-borrar-primera");
 btnBorrarPrimerProducto.onclick = () => {
     limpiarAlerts();
-    if (listaProductos.length === 0) {
+    if (listaProductos.length == 0) {
         alertMensaje("La lista de productos esta vacia", "error");
     } else {
         listaProductos.shift();
@@ -202,7 +202,7 @@ btnBorrarPrimerProducto.onclick = () => {
 let btnBorrarUltimoProducto = document.getElementById("btn-borrar-ultima");
 btnBorrarUltimoProducto.onclick = () => {
     limpiarAlerts();
-    if (listaProductos.length === 0) {
+    if (listaProductos.length == 0) {
         alertMensaje("La lista de productos esta vacia", "error");
     } else {
         listaProductos.pop();
@@ -255,13 +255,12 @@ btnReemplazarProducto.onclick = () => {
 };
 
 //BOTON CONVERTIR PRECIO DE PRODUCTO A USD o ARS
-const dolar = 1500;
 let inputConvertirIndice = document.getElementById("input-indice-convertir");
 let btnConvertirAARS = document.getElementById("btn-convertir-a-ars");
 let btnConvertirAUSD = document.getElementById("btn-convertir-a-usd");
 function convertirPrecioProducto(indice, unidadDestino, factor) {
     const producto = listaProductos[indice];
-    if (producto.moneda === unidadDestino) {
+    if (producto.moneda == unidadDestino) {
         alertMensaje(`El producto ya está en ${unidadDestino}`, "warning");
     } else {
         producto.precio = producto.precio * factor;
@@ -280,7 +279,7 @@ btnConvertirAARS.onclick = () => {
     } else if (esIndiceValido(indiceConvertir, listaProductos.length)) {
         alertMensaje("El indice debe ser un numero entero positivo menor al tamaño de la lista", "warning");
     } else {
-        convertirPrecioProducto(indiceConvertir, "ARS", dolar);
+        convertirPrecioProducto(indiceConvertir, monedaARS, dolar);
     }
 };
 btnConvertirAUSD.onclick = () => {
@@ -291,7 +290,7 @@ btnConvertirAUSD.onclick = () => {
     } else if (esIndiceValido(indiceConvertir, listaProductos.length)) {
         alertMensaje("El indice debe ser un numero entero positivo menor al tamaño de la lista", "warning");
     } else {
-        convertirPrecioProducto(indiceConvertir, "USD", 1 / dolar);
+        convertirPrecioProducto(indiceConvertir, monedaUSD, 1 / dolar);
     }
 };
 
@@ -310,8 +309,8 @@ btnBorrarLista.onclick = () => {
         alertTablaProductos.textContent = "Presione nuevamente el boton para confirmar el borrado total";
     } else {
         listaProductos = [];
-        localStorage.removeItem("lista-productos");
         actualizarTablaYTotal(listaProductos);
+        localStorage.removeItem("lista-productos");
 
         btnBorrarLista.classList.remove("boton-personal-rojo");
         btnBorrarLista.classList.add("boton-personal");
@@ -347,10 +346,10 @@ btnComprarLista.onclick = () => {
             },
         }).then((result) => {
             if (result.isConfirmed) {
-                alertMensaje("Compra finalizada con exito");
                 listaProductos = [];
-                localStorage.removeItem("lista-productos");
                 actualizarTablaYTotal(listaProductos);
+                localStorage.removeItem("lista-productos");
+                alertMensaje("Compra finalizada con exito");
             }
         });
     }

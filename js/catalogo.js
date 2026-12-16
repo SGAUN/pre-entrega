@@ -25,32 +25,32 @@ const sonIguales2Productos = (producto1, producto2) =>
     `${producto2.nombre}|${producto2.categoria}|${producto2.precio}|${producto2.moneda}`;
 
 // agrega uno o varios productos a la lista, y si existe aumenta la cantidad (1ra forma de agregar producto)
-function agregarProducto(listaProductos, ...nuevosProductos) {
+function agregarProducto(listaDestino, ...nuevosProductos) {
     nuevosProductos.forEach((productoNuevo) => {
-        let productoExistente = listaProductos.find((productoEnLista) =>
+        let productoExistente = listaDestino.find((productoEnLista) =>
             sonIguales2Productos(productoEnLista, productoNuevo),
         );
-        productoExistente ? (productoExistente.cantidad += productoNuevo.cantidad) : listaProductos.push(productoNuevo);
+        productoExistente ? (productoExistente.cantidad += productoNuevo.cantidad) : listaDestino.push(productoNuevo);
     });
     guardarLista();
 }
 
 //BOTONES DE AGREGAR LISTA MUEBLES
 const urlListaMuebles = "../data/lista-muebles-edicion-limitada.json";
-function agregarMaterialMuebles(listaProductos, listaProductosAñadir) {
+function cargarMaterialesMueble(listaProductos, listaProductosAñadir) {
     const productosParaAgregar = listaProductosAñadir.map(
         (material) =>
             new Producto(material.nombre, material.categoria, material.precio, material.moneda, material.cantidad),
     ); //por cada elemento de la listaProductosAñadir lo convierte en un objeto Producto y lo guardo en un array
     agregarProducto(listaProductos, ...productosParaAgregar); //ese array lo paso elemento por elemento y lo agrega
 } //carga a la listaProductos los datos de la listaProductosAñadir
-async function obtenerListaProductos(listaProductos, id, textoMensaje) {
+async function agregarMaterialesPorId(listaProductos, id, textoMensaje) {
     textoMensaje.textContent = "[?] Agregando productos...";
     try {
         const response = await fetch(urlListaMuebles);
         const data = await response.json();
         const muebleEncontrado = data.find((mueble) => mueble.id == id); //segun la id busco el mueble
-        agregarMaterialMuebles(listaProductos, muebleEncontrado.material); //al encontrarlo agrego la lista de materiales
+        cargarMaterialesMueble(listaProductos, muebleEncontrado.material); //al encontrarlo agrego la lista de materiales
         setTimeout(() => {
             textoMensaje.textContent = "[O] Se agregaron los productos!";
             alertMensaje("Se agregaron los productos del conjunto", "success");
@@ -69,30 +69,29 @@ async function obtenerListaProductos(listaProductos, id, textoMensaje) {
 let btnAgregarSillaTaller = document.getElementById("btn-agregar-silla-taller");
 let alertAñadirSillaTaller = document.getElementById("alert-agregar-silla-taller");
 btnAgregarSillaTaller.onclick = () => {
-    obtenerListaProductos(listaProductos, 1, alertAñadirSillaTaller);
-}; //al hacer click carga productos muebles
+    agregarMaterialesPorId(listaProductos, 1, alertAñadirSillaTaller);
+};
 //BOTON DE AGREGAR MESA AUXILIAR
 let btnAgregarMesaAuxiliar = document.getElementById("btn-agregar-mesa-auxiliar");
 let alertAñadirMesaAuxiliar = document.getElementById("alert-agregar-mesa-auxiliar");
 btnAgregarMesaAuxiliar.onclick = () => {
-    obtenerListaProductos(listaProductos, 2, alertAñadirMesaAuxiliar);
-}; //al hacer click carga productos muebles
+    agregarMaterialesPorId(listaProductos, 2, alertAñadirMesaAuxiliar);
+};
 //BOTON DE AGREGAR MESA DE TRABAJO
 let btnAgregarMesaTrabajo = document.getElementById("btn-agregar-mesa-trabajo");
 let alertAñadirMesaTrabajo = document.getElementById("alert-agregar-mesa-trabajo");
 btnAgregarMesaTrabajo.onclick = () => {
-    obtenerListaProductos(listaProductos, 3, alertAñadirMesaTrabajo);
-}; //al hacer click carga productos muebles
+    agregarMaterialesPorId(listaProductos, 3, alertAñadirMesaTrabajo);
+};
 //BOTON DE AGREGAR LIBRERIA BASTIDOR
 let btnAgregarLibreriaBastidor = document.getElementById("btn-agregar-libreria-bastidor");
 let alertAñadirLibreriaBastidor = document.getElementById("alert-agregar-libreria-bastidor");
 btnAgregarLibreriaBastidor.onclick = () => {
-    obtenerListaProductos(listaProductos, 4, alertAñadirLibreriaBastidor);
-}; //al hacer click carga productos muebles
+    agregarMaterialesPorId(listaProductos, 4, alertAñadirLibreriaBastidor);
+};
 
 const precioPorCm2 = 20;
 const categoriaCorte = "corte a medida";
-const monedaCorte = "ARS";
 const selectMaterialCorte = document.getElementById("select-material-corte");
 //BOTON DE AGREGAR CORTE CIRCULAR
 let inputRadioCirculo = document.getElementById("input-radio-circulo");
@@ -105,8 +104,8 @@ btnAgregarCirculo.onclick = () => {
         const areaCirculo = pi * radio ** 2;
         const precioCorte = areaCirculo * precioPorCm2;
         let nombreCorte = `corte ${selectMaterialCorte.value} circular`;
-        const nuevoCorte = new Producto(nombreCorte, categoriaCorte, precioCorte, monedaCorte, 1);
-        agregarProducto(listaProductos, nuevoCorte);
+        const productoCorteCircular = new Producto(nombreCorte, categoriaCorte, precioCorte, monedaARS, 1);
+        agregarProducto(listaProductos, productoCorteCircular);
         inputRadioCirculo.value = "";
         alertMensaje("Se agrego el corte circular al carrito");
     }
@@ -122,7 +121,8 @@ btnAgregarCuadrado.onclick = () => {
     } else {
         const precioCuadrado = lado ** 2 * precioPorCm2;
         let nombreCorte = `corte ${selectMaterialCorte.value} cuadrado`;
-        agregarProducto(listaProductos, new Producto(nombreCorte, categoriaCorte, precioCuadrado, monedaCorte, 1));
+        let productoCorteCuadrado = new Producto(nombreCorte, categoriaCorte, precioCuadrado, monedaARS, 1);
+        agregarProducto(listaProductos, productoCorteCuadrado);
         alertMensaje("Se agrego el corte cuadrado al carrito");
         inputLadoCuadrado.value = "";
     }
@@ -142,10 +142,8 @@ btnAgregarRectangulo.onclick = () => {
     } else {
         const precioRectangulo = base * altura * precioPorCm2;
         let nombreCorte = `corte ${selectMaterialCorte.value} rectangular`;
-        agregarProducto(
-            listaProductos,
-            new Producto(nombreCorte, categoriaCorte, precioRectangulo, monedaCorte, 1),
-        );
+        let productoCorteRectangulo = new Producto(nombreCorte, categoriaCorte, precioRectangulo, monedaARS, 1);
+        agregarProducto(listaProductos, productoCorteRectangulo);
         alertMensaje("Se agrego el corte rectangular al carrito");
         inputBaseRectangulo.value = "";
         inputAlturaRectangulo.value = "";
@@ -162,19 +160,17 @@ btnSuperficiePersonalizado.onclick = () => {
     } else {
         const precioAreaPersonalizada = area * precioPorCm2;
         let nombreCorte = `corte ${selectMaterialCorte.value} personalizado`;
-        agregarProducto(
-            listaProductos,
-            new Producto(nombreCorte, categoriaCorte, precioAreaPersonalizada, monedaCorte, 1),
-        );
+        let productoCortePersonalizado = new Producto(nombreCorte, categoriaCorte, precioAreaPersonalizada, monedaARS, 1);
+        agregarProducto(listaProductos, productoCortePersonalizado);
         alertMensaje("Se agrego el corte personalizado al carrito");
         inputSuperficiePersonalizada.value = "";
     }
 };
 
 let contenedorCatalogoHerramientas = document.getElementById("contenedor-catalogo-herramientas");
-function agregarHerramienta(listaHerramienta) {
-    let botonAgregarProductoMueble = document.querySelectorAll(".btn-agregar-producto-mueble");
-    botonAgregarProductoMueble.forEach((boton) => {
+function vincularBotonesAgregarHerramienta(listaHerramienta) {
+    let botonesAgregarHerramienta = document.querySelectorAll(".btn-agregar-producto-mueble");
+    botonesAgregarHerramienta.forEach((boton) => {
         boton.onclick = (e) => {
             const herramientaID = parseInt(e.currentTarget.id.split("-")[4]);
             const herramientaEncontrada = listaHerramienta.find((producto) => producto.id == herramientaID);
@@ -190,8 +186,8 @@ function agregarHerramienta(listaHerramienta) {
         };
     });
 }
-function renderProductosMuebles(listaProductosMuebles) {
-    listaProductosMuebles.forEach((producto) => {
+function renderizarCatalogoHerramientas(listaHerramientas) {
+    listaHerramientas.forEach((producto) => {
         const card = document.createElement("div");
         card.className = "col-xl-6 celda-grilla";
         card.innerHTML = `  <article class="card bg-oscuro">
@@ -204,15 +200,15 @@ function renderProductosMuebles(listaProductosMuebles) {
                             </article>`;
         contenedorCatalogoHerramientas.appendChild(card);
     });
-    agregarHerramienta(listaProductosMuebles);
+    vincularBotonesAgregarHerramienta(listaHerramientas);
 }
-async function cargarProductosMuebles() {
+async function cargarCatalogoHerramientas() {
     try {
         const response = await fetch("../data/lista-herramientas.json");
         const data = await response.json();
-        renderProductosMuebles(data);
+        renderizarCatalogoHerramientas(data);
     } catch (error) {
         console.error("Error al cargar los productos:", error);
     }
 } //agrega productos desde un json interno, y las muestra en un contenedor
-cargarProductosMuebles(); //y da opcion para agregarlas a la lista (2da forma de agregar productos)
+cargarCatalogoHerramientas(); //y da opcion para agregarlas a la lista (2da forma de agregar productos)

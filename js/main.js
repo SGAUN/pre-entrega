@@ -1,9 +1,8 @@
-const pi = 3.14;
-const unidadCM = "cm^2";
-const unidadM = "m^2";
-const unidadPorDefecto = unidadCM;
 const intervaloRecordatorio = 30 * 1000; //intervalo de mensajes cada 30seg
-
+const pi = 3.14;
+const dolar = 1000;
+const monedaARS = "ARS";
+const monedaUSD = "USD";
 class Producto {
     static id = 0;
     constructor(nombre, categoria, precio, moneda, cantidad = 1) {
