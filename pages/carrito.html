@@ -18,8 +18,8 @@
         <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css" />
         <!-- JS -->
         <script src="../js/main.js" defer></script>
-        <script src="../js/editor.js" defer></script>
-        <title>Pre-Entrega 6 -Simulador de Areas</title>
+        <script src="../js/carrito.js" defer></script>
+        <title>Entrega final - Aserradero Muldraught</title>
     </head>
     <body>
         <!-- header: Encabezado -->
@@ -27,11 +27,11 @@
             <nav class="navbar navbar-expand-lg bg-oscuro-nav fixed-top">
                 <div class="container-fluid">
                     <a class="navbar-brand" href="#">
-                        <!-- logo simulador de areas -->
+                        <!-- logo aserradero muldraught -->
                         <img
                             src="../assets/img/logo-pagina.png"
                             class="img-fluid logo-nav"
-                            alt="Logo de Simulador de Areas"
+                            alt="Logo de aserradero muldraught"
                         />
                     </a>
                     <button
@@ -51,10 +51,10 @@
                                 <a class="nav-link" href="../index.html">Inicio</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link" href="./operaciones.html">Operaciones</a>
+                                <a class="nav-link" href="./catalogo.html">Catalogo</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link pagina-actual" href="#">Editor</a>
+                                <a class="nav-link pagina-actual" href="#">Carrito</a>
                             </li>
                         </ul>
                     </div>
@@ -70,40 +70,44 @@
                 <div class="row">
                     <div class="col-xl-4 celda-grilla">
                         <button class="btn boton-personal-rojo w-100" id="btn-borrar-primera">
-                            Borrar Primera Figura (ID)
+                            Borrar Primer Producto (ID)
                         </button>
                     </div>
                     <div class="col-xl-4 celda-grilla">
                         <button class="btn boton-personal-rojo w-100" id="btn-borrar-ultima">
-                            Borrar Ultima Figura (ID)
+                            Borrar Ultimo Producto (ID)
                         </button>
                     </div>
                     <div class="col-xl-4 celda-grilla">
                         <div class="input-group">
                             <span class="input-group-text">indice</span>
-                            <input min="0" type="number" class="form-control" id="input-indice-borrar" />
+                            <input
+                                min="0"
+                                type="number"
+                                class="form-control"
+                                id="input-indice-borrar"
+                                placeholder="Ej: 0, 1, 2..."
+                            />
                             <button class="btn boton-personal-rojo" id="btn-borrar-indice">Borrar</button>
                         </div>
                     </div>
-                    <div class="col-xl-8 celda-grilla">
-                        <h3>reemplazar</h3>
+                    <div class="col-xl-6 celda-grilla">
+                        <h3>Editar producto</h3>
                         <div class="input-group">
                             <span class="input-group-text">indice</span>
-                            <input min="0" type="number" class="form-control" id="input-indice-reemplazar" />
-                            <span class="input-group-text">nueva area</span>
-                            <input min="0" type="number" class="form-control" id="input-nuevo-valor-area" />
+                            <input min="0" type="number" class="form-control" id="input-indice-editar" placeholder="Ej: 0, 1, 2..." />
                             <span class="input-group-text">cantidad</span>
-                            <input min="0" type="number" class="form-control" id="input-nuevo-valor-cantidad" />
+                            <input min="0" type="number" class="form-control" id="input-nuevo-valor-cantidad"placeholder="Ej: 1, 2, 3..." />
                             <button class="btn boton-personal" id="btn-reemplazar">Reemplazar</button>
                         </div>
                     </div>
-                    <div class="col-xl-4 celda-grilla">
-                        <h3>convertir</h3>
+                    <div class="col-xl-6 celda-grilla">
+                        <h3>Convertir moneda</h3>
                         <div class="input-group">
-                            <span class="input-group-text">indice</span>
-                            <input min="0" type="number" class="form-control" id="input-indice-convertir" />
-                            <button class="btn boton-personal w" id="btn-convertir-a-metros">A Metros</button>
-                            <button class="btn boton-personal" id="btn-convertir-a-cm">A Cm</button>
+                            <span class="input-group-text" >indice</span>
+                            <input min="0" type="number" class="form-control" id="input-indice-convertir" placeholder="Ej: 0, 1, 2..." />
+                            <button class="btn boton-personal" id="btn-convertir-a-ars">ARS</button>
+                            <button class="btn boton-personal" id="btn-convertir-a-usd">USD</button>
                         </div>
                     </div>
                 </div>
@@ -114,10 +118,10 @@
             <section class="container-xxl bg-oscuro">
                 <div class="row">
                     <div class="col-xl-4 celda-grilla">
-                        <button class="btn boton-personal w-100" id="btn-ordenar-asc">Ver Ascendente (Area)</button>
+                        <button class="btn boton-personal w-100" id="btn-ordenar-asc">Ver Ascendente (Precio)</button>
                     </div>
                     <div class="col-xl-4 celda-grilla">
-                        <button class="btn boton-personal w-100" id="btn-ordenar-desc">Ver Descendente (Area)</button>
+                        <button class="btn boton-personal w-100" id="btn-ordenar-desc">Ver Descendente (Precio)</button>
                     </div>
                     <div class="col-xl-4 celda-grilla">
                         <button class="btn boton-personal w-100 activo" id="btn-ver-lista">Ver Lista</button>
@@ -127,23 +131,25 @@
                     <div class="col-xl-6 celda-grilla">
                         <h3>Buscar por ID</h3>
                         <div class="input-group">
-                            <input min="0" type="number" class="form-control" id="input-buscar-id" />
+                            <span class="input-group-text">indice</span>
+                            <input min="0" type="number" class="form-control" id="input-buscar-id" placeholder="Ej: 1, 2, 3..."/>
                             <button class="btn boton-personal" id="btn-buscar-id">Buscar ID</button>
                         </div>
                     </div>
                     <div class="col-xl-6 celda-grilla">
-                        <h3>Buscar por Area</h3>
+                        <h3>Buscar por precio</h3>
                         <div class="input-group">
-                            <input min="0" type="number" class="form-control" id="input-buscar-area" />
-                            <button class="btn boton-personal" id="btn-buscar-area">Buscar Area</button>
+                            <span class="input-group-text">precio</span>
+                            <input min="0" type="number" class="form-control" id="input-buscar-precio" placeholder="Ej: 100, 200, 300..."/>
+                            <button class="btn boton-personal" id="btn-buscar-precio">Buscar Precio</button>
                         </div>
                     </div>
                 </div>
                 <p id="alert-visualizacion-y-filtros"></p>
             </section>
 
-            <!-- seccion: tabla de las figuras -->
-            <h2>Tabla de figuras</h2>
+            <!-- seccion: tabla de los productos -->
+            <h2>Tabla de productos</h2>
             <section class="container-xxl">
                 <article class="card bg-oscuro">
                     <div class="card-body">
@@ -161,25 +167,28 @@
                                         <th>Sub Total</th>
                                     </tr>
                                 </thead>
-                                <tbody id="cuerpo-tabla-figuras"></tbody>
+                                <tbody id="cuerpo-tabla-productos"></tbody>
                             </table>
                         </div>
-                        <div class="row">
-                            <div class="col-xl-6 celda-grilla">
+                        <div class="row contenedor entre">
+                            <div class="col-xl-3">
+                                <button class="btn boton-personal" id="btn-comprar-lista">Finalizar Compra</button>
+                            </div>
+                            <div class="col-xl-6">
+                                <h3>
+                                    Precio Total:
+                                    <span id="span-precio-total">0</span>
+                                </h3>
+                            </div>
+                            <div class="col-xl-3">
                                 <div class="input-group" id="bloque-btn-borrar">
-                                    <span class="input-group-text" id="label-borrar">Borrar lista</span>
+                                    <span class="input-group-text" id="label-borrar">Borrar carrito</span>
                                     <button class="btn boton-personal flex-grow-1" id="btn-borrar-lista">
                                         Eliminar
                                     </button>
                                 </div>
                             </div>
-                            <div class="col-xl-6 celda-grilla">
-                                <h3>
-                                    Area Total:
-                                    <span id="span-area-total">0</span>
-                                </h3>
-                            </div>
-                            <p id="alert-tabla-figuras"></p>
+                            <p id="alert-tabla-productos"></p>
                         </div>
                     </div>
                 </article>

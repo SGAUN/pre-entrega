@@ -18,8 +18,8 @@
         <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css" />
         <!-- JS -->
         <script src="../js/main.js" defer></script>
-        <script src="../js/operaciones.js" defer></script>
-        <title>Pre-Entrega 6 -Simulador de Areas</title>
+        <script src="../js/catalogo.js" defer></script>
+        <title>Entrega final - Aserradero Muldraught</title>
     </head>
     <body>
         <!-- header: Encabezado -->
@@ -27,11 +27,11 @@
             <nav class="navbar navbar-expand-lg bg-oscuro-nav fixed-top">
                 <div class="container-fluid">
                     <a class="navbar-brand" href="#">
-                        <!-- logo simulador de areas -->
+                        <!-- logo Aserradero Muldraught -->
                         <img
                             src="../assets/img/logo-pagina.png"
                             class="img-fluid logo-nav"
-                            alt="Logo de Simulador de Areas"
+                            alt="Logo de Aserradero Muldraught"
                         />
                     </a>
                     <button
@@ -51,10 +51,10 @@
                                 <a class="nav-link" href="../index.html">Inicio</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link pagina-actual" href="#operaciones">Operaciones</a>
+                                <a class="nav-link pagina-actual" href="#catalogo">Catalogo</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link" href="./editor.html">Editor</a>
+                                <a class="nav-link" href="./carrito.html">Carrito</a>
                             </li>
                         </ul>
                     </div>
@@ -64,15 +64,16 @@
 
         <!-- main: Contenido principal -->
         <main>
-            <!-- Seccion: añadir conjunto de figuras -->
+            <!-- Seccion: añadir muebles edicion limitada -->
             <h2 id="operaciones">Muebles edicion limitada</h2>
             <section class="container-xxl">
                 <div class="row">
                     <div class="col-xl-6 celda-grilla">
                         <article class="card bg-oscuro">
                             <img src="../assets/img/muebles-armados-silla-simple.png" class="estilo-modos-img" />
-                            <div class="card-body">
+                            <div class="card-body card-producto">
                                 <h3>Silla de Taller</h3>
+                                <h5>14500 ARS</h5>
                                 <div class="input-group">
                                     <button class="btn boton-personal" id="btn-agregar-silla-taller">
                                         Agregar al carrito
@@ -87,8 +88,9 @@
                     <div class="col-xl-6 celda-grilla">
                         <article class="card bg-oscuro">
                             <img src="../assets/img/muebles-armados-mesa-simple.png" class="estilo-modos-img" />
-                            <div class="card-body">
+                            <div class="card-body card-producto">
                                 <h3>Mesa Auxiliar Eje Central</h3>
+                                <h5>8000 ARS</h5>
                                 <div class="input-group">
                                     <button class="btn boton-personal" id="btn-agregar-mesa-auxiliar">
                                         Agregar al carrito
@@ -100,11 +102,13 @@
                             </div>
                         </article>
                     </div>
+
                     <div class="col-xl-6 celda-grilla">
                         <article class="card bg-oscuro">
                             <img src="../assets/img/muebles-armados-mesa-grande.png" class="estilo-modos-img" />
-                            <div class="card-body">
+                            <div class="card-body card-producto">
                                 <h3>Mesa de Trabajo 4 Plazas</h3>
+                                <h5>19000 ARS</h5>
                                 <div class="input-group">
                                     <button class="btn boton-personal" id="btn-agregar-mesa-trabajo">
                                         Agregar al carrito
@@ -119,8 +123,9 @@
                     <div class="col-xl-6 celda-grilla">
                         <article class="card bg-oscuro">
                             <img src="../assets/img/muebles-armados-libreria-simple.png" class="estilo-modos-img" />
-                            <div class="card-body">
+                            <div class="card-body card-producto">
                                 <h3>Librería Bastidor Abierto</h3>
+                                <h5>24000 ARS</h5>
                                 <div class="input-group">
                                     <button class="btn boton-personal" id="btn-agregar-libreria-bastidor">
                                         Agregar al carrito
@@ -135,17 +140,39 @@
                 </div>
             </section>
 
-            <!-- Seccion: añadir figuras individuales -->
+            <!-- Seccion: añadir cortes a medida -->
             <h2>Cortes a medida</h2>
             <section class="container-xxl">
                 <div class="row">
+                    <div class="col-xl-12 celda-grilla">
+                        <article class="card bg-oscuro">
+                            <div class="card-body">
+                                <h3>Material de corte</h3>
+                                <div class="input-group">
+                                    <span class="input-group-text">Material</span>
+                                    <select class="form-select" id="select-material-corte">
+                                        <option value="pino" selected>Pino natural</option>
+                                        <option value="roble">Roble macizo</option>
+                                        <option value="cedro">Cedro estacionado</option>
+                                        <option value="mdf">Fibra MDF</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
                     <div class="col-xl-6 celda-grilla">
                         <article class="card bg-oscuro">
                             <div class="card-body">
                                 <h3>Corte Circular</h3>
                                 <div class="input-group">
                                     <span class="input-group-text">Radio (cm)</span>
-                                    <input min="0" type="number" class="form-control" id="input-radio-circulo" />
+                                    <input
+                                        min="0"
+                                        type="number"
+                                        class="form-control"
+                                        id="input-radio-circulo"
+                                        placeholder="Ej: 12.5"
+                                    />
                                     <button class="btn boton-personal" type="button" id="btn-agregar-circulo">
                                         Añadir
                                     </button>
@@ -159,7 +186,13 @@
                                 <h3>Corte Cuadrado</h3>
                                 <div class="input-group">
                                     <span class="input-group-text">Lado (cm)</span>
-                                    <input min="0" type="number" class="form-control" id="input-lado-cuadrado" />
+                                    <input
+                                        min="0"
+                                        type="number"
+                                        class="form-control"
+                                        id="input-lado-cuadrado"
+                                        placeholder="Ej: 14"
+                                    />
                                     <button class="btn boton-personal" type="button" id="btn-agregar-cuadrado">
                                         Añadir
                                     </button>
@@ -173,9 +206,21 @@
                                 <h3>Corte Rectangular</h3>
                                 <div class="input-group">
                                     <span class="input-group-text">Base (cm)</span>
-                                    <input min="0" type="number" class="form-control" id="input-base-rectangulo" />
+                                    <input
+                                        min="0"
+                                        type="number"
+                                        class="form-control"
+                                        id="input-base-rectangulo"
+                                        placeholder="Ej: 20"
+                                    />
                                     <span class="input-group-text">Altura (cm)</span>
-                                    <input min="0" type="number" class="form-control" id="input-altura-rectangulo" />
+                                    <input
+                                        min="0"
+                                        type="number"
+                                        class="form-control"
+                                        id="input-altura-rectangulo"
+                                        placeholder="Ej: 30"
+                                    />
                                     <button class="btn boton-personal" type="button" id="btn-agregar-rectangulo">
                                         Añadir
                                     </button>
@@ -188,9 +233,15 @@
                             <div class="card-body">
                                 <h3>Corte personalizado</h3>
                                 <div class="input-group">
-                                    <span class="input-group-text">Area (cm)</span>
-                                    <input min="0" type="number" class="form-control" id="input-area-personalizada" />
-                                    <button class="btn boton-personal" type="button" id="btn-area-personalizada">
+                                    <span class="input-group-text">Superficie (cm)</span>
+                                    <input
+                                        min="0"
+                                        type="number"
+                                        class="form-control"
+                                        id="input-superficie-personalizada"
+                                        placeholder="Ej: 100"
+                                    />
+                                    <button class="btn boton-personal" type="button" id="btn-superficie-personalizada">
                                         Añadir
                                     </button>
                                 </div>
@@ -200,7 +251,7 @@
                 </div>
             </section>
 
-            <!-- Seccion: Figuras armadas -->
+            <!-- Seccion: catalogo de herramientas -->
             <h2>Catálogo de herramientas</h2>
             <section class="container-xxl">
                 <div class="row" id="contenedor-catalogo-herramientas"></div>

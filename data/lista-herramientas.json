@@ -1,6 +1,6 @@
 [
     {
-        "id": 101,
+        "id": 100,
         "nombre": "Destornillador multipunta",
         "categoria": "herramienta",
         "precio": 15000,
@@ -8,7 +8,7 @@
         "img": "../assets/img/catalogo-herramientas-destornillador-multipunta.png"
     },
     {
-        "id": 100,
+        "id": 101,
         "nombre": "destornillador eléctrico compacto",
         "categoria": "herramienta",
         "precio": 45000,
@@ -17,14 +17,14 @@
     },
     {
         "id": 102,
-        "nombre": "juego de llaves hexagonales",
+        "nombre": "juego de llaves hexagonal",
         "categoria": "herramienta",
         "precio": 12000,
         "moneda": "ARS",
         "img": "../assets/img/catalogo-herramientas-juego-de-llaves-hexagonales.png"
     },
     {
-        "id": 104,
+        "id": 103,
         "nombre": "martillo con cabeza blanda",
         "categoria": "herramienta",
         "precio": 18000,
@@ -32,7 +32,7 @@
         "img": "../assets/img/catalogo-herramientas-martillo-con-cabeza-blanda.png"
     },
     {
-        "id": 103,
+        "id": 104,
         "nombre": "Cinta métrica de 2 m",
         "categoria": "herramienta",
         "precio": 7500,
@@ -40,15 +40,15 @@
         "img": "../assets/img/catalogo-herramientas-cinta-metrica.png"
     },
     {
-        "id": 104,
+        "id": 105,
         "nombre": "Cinta métrica de 5 m",
         "categoria": "herramienta",
-        "precio": 11000,
+        "precio": 12000,
         "moneda": "ARS",
         "img": "../assets/img/catalogo-herramientas-cinta-metrica.png"
     },
     {
-        "id": 105,
+        "id": 106,
         "nombre": "Nivel de burbuja",
         "categoria": "herramienta",
         "precio": 14000,
@@ -56,7 +56,7 @@
         "img": "../assets/img/catalogo-herramientas-nivel-de-burbuja.png"
     },
     {
-        "id": 106,
+        "id": 107,
         "nombre": "Escuadra pequeña de mano",
         "categoria": "herramienta",
         "precio": 13000,
@@ -64,7 +64,7 @@
         "img": "../assets/img/catalogo-herramientas-escuadra-pequena-de-mano.png"
     },
     {
-        "id": 107,
+        "id": 108,
         "nombre": "punzón para marcar",
         "categoria": "herramienta",
         "precio": 8500,
@@ -72,7 +72,7 @@
         "img": "../assets/img/catalogo-herramientas-punzon-para-marcar.png"
     },
     {
-        "id": 108,
+        "id": 109,
         "nombre": "Guía de centrado",
         "categoria": "herramienta",
         "precio": 16500,
@@ -80,7 +80,7 @@
         "img": "../assets/img/catalogo-herramientas-guia-de-centrado.png"
     },
     {
-        "id": 109,
+        "id": 110,
         "nombre": "Topes de goma protectores",
         "categoria": "herramienta",
         "precio": 6500,
@@ -88,7 +88,7 @@
         "img": "../assets/img/catalogo-herramientas-topes-de-goma-protectores.png"
     },
     {
-        "id": 110,
+        "id": 111,
         "nombre": "Lápiz de carpintero",
         "categoria": "herramienta",
         "precio": 4500,

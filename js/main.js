@@ -3,17 +3,15 @@ const unidadCM = "cm^2";
 const unidadM = "m^2";
 const unidadPorDefecto = unidadCM;
 const intervaloRecordatorio = 30 * 1000; //intervalo de mensajes cada 30seg
-//const intervaloRecordatorio = 5000; //test intervalo 5 segundos
 
 class Producto {
     static id = 0;
-    /*constructor(nombre, area, unidad, color, cantidad = 1) {*/
     constructor(nombre, categoria, precio, moneda, cantidad = 1) {
         this.id = ++Producto.id;
         this.nombre = nombre;
-        this.categoria = categoria; //color
-        this.precio = precio; //area
-        this.moneda = moneda; //unidad
+        this.categoria = categoria; 
+        this.precio = precio; 
+        this.moneda = moneda; 
         this.cantidad = cantidad;
     }
 }
@@ -45,7 +43,7 @@ function alertMensajeCorto(mensaje, posX, posY, tiempoRetraso = 0) {
         }).showToast();
     }, tiempoRetraso);
 }
-alertMensajeCorto("Simulador de areas listo", "left", "bottom", 1000); //mensaje de alerta al iniciar el simulador
+alertMensajeCorto("Pagina en linea", "left", "bottom", 1000); //mensaje de alerta al iniciar el simulador
 
 function alertMensaje(mensaje, icono = "success") {
     let tiempo = icono == "success" ? 1500 : 2500;
